@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-53PHVXKN"></script>
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10TDDMBVQ5"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];  
+  window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-10TDDMBVQ5');
 </script>
 
 <title>Mock Test Maker</title>
@@ -91,6 +92,11 @@ table.qt th{background:var(--bg)}
 </main>
 <script>
 const app = document.getElementById("app");
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
 const STEPS = ["Upload", "Verify", "Test", "Result"];
 let questions = [];   // verified, editable question list
 let fileName = "";
@@ -177,6 +183,12 @@ function viewUpload(error = "") {
     const fd = new FormData(); fd.append("pdf", file);
     try {
       const d = await runExtract(fd);
+      trackEvent("pdf_uploaded");
+      trackEvent("questions_generated", {
+        question_count: Array.isArray(d.questions) ? d.questions.length : 0,
+        extraction_method: d.method || "unknown",
+        generation_mode: "standard"
+      });
       questions = d.questions; fileName = d.filename; meta = d;
       viewVerify();
     } catch (e) { viewUpload(e.message || "Could not reach the server."); }
@@ -290,6 +302,11 @@ function viewVerify() {
     const fd = new FormData(); fd.append("pdf", lastFile); fd.append("mode", "pictures");
     try {
       const d = await runExtract(fd);
+      trackEvent("questions_generated", {
+        question_count: Array.isArray(d.questions) ? d.questions.length : 0,
+        extraction_method: d.method || "unknown",
+        generation_mode: "pictures"
+      });
       questions = d.questions; fileName = d.filename; meta = d; viewVerify();
     } catch (e) { sugMsg.textContent = "Picture mode failed: " + e.message; picBtn.disabled = false; }
   }
@@ -343,7 +360,22 @@ const nAns = () => T.qs.filter((_, k) => isAns(T.picked[k])).length;
 function startTest(n, shuffle, minutes, neg) {
   let pool = questions.map(q => JSON.parse(JSON.stringify(q)));
   if (shuffle) for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  T = { qs: pool.slice(0, n), picked: {}, i: 0, n, shuffle, minutes, neg, left: minutes * 60, timer: null };
+  T = {
+      qs: pool.slice(0, n),
+      picked: {},
+      i: 0,
+      n,
+      shuffle,
+      minutes,
+      neg,
+      left: minutes * 60,
+      timer: null,
+      finished: false
+    };
+
+    trackEvent("test_started", {
+      total_questions: T.n
+});
   if (minutes) T.timer = setInterval(() => { T.left--; tickTimer(); if (T.left <= 0) finish(true); }, 1000);
   viewQuestion();
 }
@@ -386,9 +418,42 @@ function viewQuestion() {
   paint();
 }
 function finish(timeUp) {
-  const skipped = T.n - nAns();
-  if (!timeUp && skipped && !confirm(`${skipped} question${skipped > 1 ? "s are" : " is"} unanswered. Submit anyway?`)) return;
-  clearInterval(T.timer);
+    if (!T || T.finished) return;
+
+    const skipped = T.n - nAns();
+
+    if (!timeUp && skipped &&
+        !confirm(`${skipped} question${skipped > 1 ? "s are" : " is"} unanswered. Submit anyway?`)) {
+      return;
+    }
+
+    T.finished = true;
+    clearInterval(T.timer);
+
+    let score = 0;
+    let correct = 0;
+    let wrong = 0;
+    let unanswered = 0;
+
+    T.qs.forEach((q, i) => {
+      const result = grade(q, T.picked[i]);
+
+      score += result.pts;
+
+      if (result.st === "c") correct++;
+      else if (result.st === "w") wrong++;
+      else unanswered++;
+    });
+
+    trackEvent("test_completed", {
+      total_questions: T.n,
+      score: Number(score.toFixed(2)),
+      correct_answers: correct,
+      wrong_answers: wrong,
+      unanswered: unanswered,
+      time_up: timeUp ? "true" : "false"
+    });
+
   viewResult(timeUp);
 }
 
