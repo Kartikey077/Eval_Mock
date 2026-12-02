@@ -32,7 +32,7 @@ RE_ANSLINE = re.compile(
 RE_SOLLINE = re.compile(r"^\s*(?:explanation|solution|sol\.?|reason|hint)\s*[:\-]", re.I)
 
 DPI = 120
-MAX_FIGURES = 80
+MAX_FIGURES = int(os.getenv("MAX_FIGURES", "150"))
 MIN_WEIGHT = 6                 # a real diagram has many curves / diagonals (cards and boxes never reach this)
 MIN_FIG_W, MIN_FIG_H = 40, 25  # smaller shapes are symbols, not figures
 MAX_WIDTH = 900                # wide crops are scaled down
@@ -93,7 +93,14 @@ class Pages:
         def make():
             out = []
             try:
-                for info in self.doc[pn].get_image_info(xrefs=True):
+                page = self.doc[pn]
+                infos = page.get_image_info()  # fast (no hashing)
+                if len(infos) > 200:  # watermark page: thousands of identical tiles. Drop the tiles, skip the slow hashing
+                    sizes = Counter((round(i["width"]), round(i["height"])) for i in infos)
+                    infos = [i for i in infos if sizes[(round(i["width"]), round(i["height"]))] < 8]
+                else:
+                    infos = page.get_image_info(xrefs=True)  # xrefs find logos that repeat on many pages
+                for info in infos:
                     out.append((info.get("xref", 0), pymupdf.Rect(info["bbox"])))
             except Exception:
                 pass
@@ -133,7 +140,7 @@ class Pages:
         Only the small list of boxes is kept; the heavy per-character data is freed at once."""
         def make():
             boxes = []
-            raw = self.doc[pn].get_text("rawdict")
+            raw = self.doc[pn].get_text("rawdict", flags=pymupdf.TEXTFLAGS_RAWDICT & ~pymupdf.TEXT_PRESERVE_IMAGES)  # no image blocks: fast on watermark pages
             for b in raw["blocks"]:
                 if b.get("type") != 0:
                     continue

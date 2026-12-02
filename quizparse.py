@@ -487,7 +487,10 @@ def _scripts(page, words):
     (the 2 in 'km2', the 4 in 'H2SO4', the -1 in 'LT-1'). Such digits are separate words in the PDF, which
     would otherwise read '1000 km 2 hilly' and 'H 2 SO 4'."""
     try:
-        spans = [s for b in page.get_text("dict")["blocks"] for l in b.get("lines", []) for s in l["spans"]]
+        import pymupdf
+        # TEXTFLAGS_TEXT = no image blocks. Without it every picture on the page is copied too: a page with ~3000
+        # watermark tiles took 3.5 s here instead of 0.001 s.
+        spans = [s for b in page.get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"] for l in b.get("lines", []) for s in l["spans"]]
     except Exception:
         return {}
     sizes = Counter(round(s["size"]) for s in spans if len(s["text"].strip()) > 5)
@@ -595,7 +598,11 @@ def best_text_parse(doc, pages, ocr_idx=()):
     whichever version gives more usable questions."""
     text = clean_pages(pages)
     qs, info = parse_with_info(text) if text.strip() else ([], {})
-    if len(qs) >= 5 and quality_ok(qs) and os.getenv("ALWAYS_ROW_PARSE") != "1":
+    # Tables put the label "(A)" and its text in different cells, so the normal text order gives lone "(A)" lines.
+    # Then every question looks like a NAT without options, which quality_ok() accepts when the paper has no answers.
+    # So: lone option labels in the text mean the normal read is NOT good enough, whatever quality_ok says.
+    split_opts = len(re.findall(r"(?m)^\s*\(?[A-Ea-e][\.\)]?\s*$", text)) >= 4 and sum(len(q["options"]) for q in qs) < 2 * len(qs)
+    if len(qs) >= 5 and quality_ok(qs) and not split_opts and os.getenv("ALWAYS_ROW_PARSE") != "1":
         return text, qs, info  # already good: skip the second (row by row) read, it cannot do better
     rows = [pages[i] if i in ocr_idx else rows_text(doc[i]) for i in range(len(pages))]
     t2 = clean_pages(rows)

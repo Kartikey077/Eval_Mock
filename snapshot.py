@@ -13,6 +13,7 @@ Only a completely blank PDF produces nothing.
 import base64
 import io
 import logging
+import os
 import re
 import statistics
 from collections import Counter
@@ -27,7 +28,7 @@ from quizparse import RE_ANS, RE_META, RE_RANGE, _split_key, parse_answer
 log = logging.getLogger("mocktest")
 DPI = 150          # sharp enough for maths (exponents, fractions); lower makes small symbols blurry
 MAX_W = 1000       # wider pictures are scaled down
-MAX_Q = 300
+MAX_Q = int(os.getenv("MAX_Q", "400"))
 RE_LABEL_ALONE = re.compile(r"^\s*(?:Question|Q)\s*\.?\s*\d+\s*[\.\):]?\s*$", re.I)
 RE_OPTTOK = re.compile(r"\(\s*([A-Ea-e])\s*\)|\(\s*([1-5])\s*\)")
 RE_OPTHEAD = re.compile(r"^\s*([A-Ea-e])[\.\)]|^\s*\(\s*[1-5]\s*\)")

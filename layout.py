@@ -83,12 +83,20 @@ def _tables_on(page, drawings):
             ver.append(r)
     if len(hor) < 3 or len(ver) < 3:
         return []
+    # find_tables() is SLOW (seconds per page on pages with many pictures) and a page whose lines never cross each
+    # other (header decoration, underlines) has no table. A real table has many crossings; one single box has 4.
+    cross = sum(1 for h in hor[:400] for v in ver[:400]
+                if h.x0 - 3 <= (v.x0 + v.x1) / 2 <= h.x1 + 3 and v.y0 - 3 <= (h.y0 + h.y1) / 2 <= v.y1 + 3)
+    if cross < 4:
+        return []
     area = pymupdf.Rect(hor[0])
     for r in hor + ver:
         area.include_rect(r)
     area = area + (-6, -6, 6, 6)
+    found = []
     try:
-        found = page.find_tables(clip=area).tables  # needs PyMuPDF 1.23 or newer
+        if len(page.get_image_info()) <= 200:  # a page with thousands of watermark tiles makes find_tables take seconds
+            found = page.find_tables(clip=area).tables  # needs PyMuPDF 1.23 or newer
     except Exception:
         found = []
     return found or _grid_from_rules(hor, ver)  # small tables are sometimes missed: rebuild them from their ruling lines

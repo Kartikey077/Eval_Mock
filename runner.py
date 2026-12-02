@@ -1,9 +1,12 @@
-"""Runs one job (a PDF extraction or an AI suggestion) in a SEPARATE short-lived process.
+"""Runs one job (page count, PDF extraction or AI suggestion) in a SEPARATE short-lived process.
 
-Why: Python and MuPDF never give memory back to the system, so a web process that reads PDFs stays big for ever
-(and fragments over days). A child process that ends after every job returns ALL its memory, so the web server
-stays at its small idle size. A watchdog also kills a job that grows past MAX_JOB_MB, so one huge PDF can never
-take the whole 1 GB machine down. This file imports nothing heavy: the heavy imports happen in the child only.
+Why: Python and MuPDF never give memory back to the system, so a web process that reads PDFs stays big for ever.
+A child process that ends after every job returns ALL its memory. Up to MAX_JOBS (default 3) children run at the
+same time; a watchdog kills a job that grows past MAX_JOB_MB or runs longer than JOB_TIMEOUT, so one huge PDF can
+never take the whole machine down. This file imports nothing heavy: the heavy imports happen in the child only.
+
+RAM rule of thumb: MAX_JOBS x MAX_JOB_MB + about 100 MB must fit in the machine's memory
+(3 x 500 MB needs ~1.6 GB; on a 1 GB machine use MAX_JOBS=1 or 2, or lower MAX_JOB_MB).
 """
 import logging
 import multiprocessing as mp
@@ -14,10 +17,11 @@ import threading
 import time
 
 log = logging.getLogger("mocktest")
-MAX_JOB_MB = int(os.getenv("MAX_JOB_MB", "750"))    # kill a job that uses more than this (all its processes together)
-JOB_TIMEOUT = int(os.getenv("JOB_TIMEOUT", "900"))  # seconds (keep below the gunicorn timeout)
-QUEUE_WAIT = int(os.getenv("QUEUE_WAIT", "900"))    # how long a second user waits for the one job slot
-_slot = threading.Semaphore(int(os.getenv("MAX_JOBS", "1")))  # 1 = one PDF at a time: the safe choice for 1 GB
+MAX_JOBS = max(1, int(os.getenv("MAX_JOBS", "3")))      # PDFs processed at the same time
+MAX_JOB_MB = int(os.getenv("MAX_JOB_MB", "500"))        # kill ONE job that uses more than this (it plus its Tesseract children)
+JOB_TIMEOUT = int(os.getenv("JOB_TIMEOUT", "1800"))     # seconds per PDF (keep below the gunicorn timeout)
+QUEUE_WAIT = int(os.getenv("QUEUE_WAIT", "1800"))       # how long a job waits for a free slot
+_slot = threading.BoundedSemaphore(MAX_JOBS)
 
 
 def _child(conn, kind, kwargs):
@@ -26,8 +30,8 @@ def _child(conn, kind, kwargs):
         os.setsid()  # own process group: the watchdog can kill the job and Tesseract together
     except Exception:
         pass
-    os.environ.setdefault("PAGE_CACHE", "100")        # small per-page data kept in memory (see figures.py)
-    os.environ.setdefault("OMP_THREAD_LIMIT", "12")   # threads Tesseract may use
+    os.environ.setdefault("PAGE_CACHE", "100")  # small per-page data kept in memory (see figures.py)
+    os.environ.setdefault("OMP_THREAD_LIMIT", str(max(1, (os.cpu_count() or 2) // MAX_JOBS)))  # Tesseract threads per job
     try:
         logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(),
                             format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -70,9 +74,10 @@ def _rss_mb(pid):
 
 
 def run_job(kind, **kwargs):
-    """Run jobs.<kind>(**kwargs) in a child process. Returns (payload_dict, http_status, ai_used)."""
+    """Run jobs.<kind>(**kwargs) in a child process. Returns (payload_dict, http_status, ai_used).
+    At most MAX_JOBS run at once; the others wait here for a free slot."""
     if not _slot.acquire(timeout=QUEUE_WAIT):
-        return {"error": "The server is busy with another PDF. Please try again in a minute."}, 503, False
+        return {"error": f"The server has been busy with other PDFs for {QUEUE_WAIT // 60} minutes. Please try again later."}, 503, False
     proc = None
     try:
         ctx = mp.get_context("spawn")  # a fresh, clean interpreter: nothing inherited from the web server
@@ -80,7 +85,7 @@ def run_job(kind, **kwargs):
         proc = ctx.Process(target=_child, args=(send, kind, kwargs), daemon=True)
         proc.start()
         send.close()
-        t0, result = time.time(), None
+        t0, last_mem, result = time.time(), 0.0, None
         while True:
             if recv.poll(0.4):
                 try:
@@ -90,18 +95,25 @@ def run_job(kind, **kwargs):
                 break
             if not proc.is_alive():
                 break
-            if time.time() - t0 > JOB_TIMEOUT:
-                log.warning("Job %s timed out", kind)
+            now = time.time()
+            if now - t0 > JOB_TIMEOUT:
+                log.warning("Job %s timed out after %d s", kind, JOB_TIMEOUT)
                 _kill(proc)
-                return {"error": "This PDF took too long to process. Try a smaller PDF."}, 504, False
-            mb = _rss_mb(proc.pid)
-            if mb > MAX_JOB_MB:
-                log.warning("Job %s used %d MB (limit %d): stopped", kind, mb, MAX_JOB_MB)
-                _kill(proc)
-                return {"error": "This PDF is too big for this server's memory. Try a PDF with fewer pages."}, 413, False
+                return {"error": f"This PDF took longer than {JOB_TIMEOUT // 60} minutes to process. Try fewer pages or a simpler PDF."}, 504, False
+            if now - last_mem >= 1.5:  # scanning /proc is not free: check memory every 1.5 s, not every 0.4 s
+                last_mem = now
+                mb = _rss_mb(proc.pid)
+                if mb > MAX_JOB_MB:
+                    log.warning("Job %s used %d MB (limit %d): stopped", kind, mb, MAX_JOB_MB)
+                    _kill(proc)
+                    return {"error": f"This PDF needs more memory than one job may use ({MAX_JOB_MB} MB). Try a PDF with fewer pages."}, 413, False
         proc.join(5)
         if result is None:
-            return {"error": "The PDF could not be processed (the worker stopped). Try a smaller PDF."}, 500, False
+            code = proc.exitcode
+            log.warning("Job %s: worker ended without a result (exit code %s)", kind, code)
+            if code in (-9, -137):  # SIGKILL: almost always the system's out-of-memory killer
+                return {"error": "The server ran out of memory while reading this PDF. Try a PDF with fewer pages."}, 413, False
+            return {"error": "The PDF could not be processed (the worker stopped unexpectedly). Try again, or try a smaller PDF."}, 500, False
         return result
     finally:
         if proc is not None:

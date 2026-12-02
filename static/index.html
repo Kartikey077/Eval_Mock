@@ -103,7 +103,8 @@ let fileName = "";
 let T = null;         // current test state
 let meta = {};
 let aiOn = false;
-let lastFile = null;
+let lastFiles = [];
+const LIM = { pages: 100, files: 10, mb: 120 };  // replaced by the values the server reports
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
@@ -141,49 +142,80 @@ function show(step, ...nodes) {
   show.last = step;
 }
 
-async function runExtract(fd) {
-  const r = await fetch("/api/extract", { method: "POST", body: fd });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d.error || "request failed");
+class ApiError extends Error { constructor(m, status) { super(m); this.status = status; } }
+async function api(url, opts) {
+  let r;
+  try { r = await fetch(url, opts); }
+  catch { throw new ApiError("Could not reach the server. Check your internet connection and try again.", 0); }
+  let d = null;
+  try { d = await r.json(); } catch {}
+  if (!r.ok) {
+    const fallback = r.status === 413 ? "The upload is too large for the server."
+      : [502, 503, 504].includes(r.status) ? "The server is busy or restarting. Please try again in a minute."
+      : `Server error (${r.status}). Please try again.`;
+    throw new ApiError((d && d.error) || fallback, r.status);
+  }
+  return d || {};
+}
+async function runExtract(fd, onProgress) {
+  const d = await api("/api/extract", { method: "POST", body: fd });
   let fails = 0;
   for (;;) {
-    await new Promise(res => setTimeout(res, 2000));
-    let s, j;
-    try { s = await fetch("/api/job/" + d.job); j = await s.json(); }
-    catch { if (++fails > 5) throw new Error("Lost connection to the server."); continue; }
-    if (!s.ok) throw new Error(j.error || "request failed");
+    await new Promise(res => setTimeout(res, 1500));
+    let j;
+    try { j = await api("/api/job/" + d.job); }
+    catch (e) { if ((e.status === 0 || e.status >= 500) && ++fails <= 8) continue; throw e; }
+    fails = 0;
     if (j.state === "done") {
-      if (j.code >= 400) throw new Error(j.payload.error || "request failed");
+      if (j.code >= 400) throw new Error((j.payload && j.payload.error) || "The PDF could not be processed.");
       return j.payload;
     }
+    if (onProgress && j.progress) onProgress(j.progress);
   }
 }
 
 /* ---------- 1. Upload ---------- */
 function viewUpload(error = "") {
-  const input = h("input", { type: "file", accept: "application/pdf,.pdf", class: "hidden", id: "file" });
+  const input = h("input", { type: "file", accept: "application/pdf,.pdf", multiple: true, class: "hidden", id: "file" });
+  const limitTxt = h("p", { class: "mute small" });
+  const showLim = () => { limitTxt.textContent = `The PDFs need selectable text, with numbered questions, lettered options and answers. You can upload up to ${LIM.files} PDFs together, with at most ${LIM.pages} pages in total.`; };
+  showLim();
   const drop = h("div", { class: "drop" },
-    h("p", {}, h("b", {}, "Drop a PDF here")),
-    h("p", { class: "mute small" }, "The PDF needs selectable text, with numbered questions, lettered options and answers. Maximum 70 pages."),
-    h("button", { onclick: () => input.click() }, "Choose PDF"));
+    h("p", {}, h("b", {}, "Drop one or more PDFs here")), limitTxt,
+    h("button", { onclick: () => input.click() }, "Choose PDF(s)"));
   const status = h("div", {});
   const cap = h("p", { class: "mute small" });
   fetch("/api/status").then(r => r.json()).then(s => {
     aiOn = s.ai;
+    if (s.limits) { Object.assign(LIM, s.limits); showLim(); }
     cap.textContent = `OCR for scanned PDFs: ${s.ocr ? "ready" : "not installed"}. AI parsing: ${s.ai ? "on" : "off (no GEMINI_API_KEY)"}. App version ${s.version || "old"}.`;
   }).catch(() => {});
   if (error) status.append(h("div", { class: "msg err" }, error));
-  async function send(file) {
-    if (!file) return;
-    status.replaceChildren(h("div", { class: "loading", role: "status", "aria-live": "polite" },
-      h("div", { class: "spin" }),
-      h("div", {}, h("b", {}, "Scanning PDF…"), h("div", { class: "mute small" }, file.name + " · finding questions, options and answers. Scanned PDFs and AI parsing can take a minute."))));
+  const labels = { waiting: "waiting", running: "reading", done: "done", failed: "failed" };
+  async function send(list) {
+    const files = Array.from(list || []);
+    if (!files.length) return;
+    const notPdf = files.filter(f => !/\.pdf$/i.test(f.name));
+    if (notPdf.length) return viewUpload("Only PDF files can be uploaded. Not a PDF: " + notPdf.map(f => f.name).join(", "));
+    if (files.length > LIM.files) return viewUpload(`You chose ${files.length} PDFs. You can upload at most ${LIM.files} at a time.`);
+    const mb = files.reduce((a, f) => a + f.size, 0) / 1048576;
+    if (mb > LIM.mb) return viewUpload(`The files are ${mb.toFixed(1)} MB in total. The limit is ${LIM.mb} MB.`);
+    const title = h("b", {}, files.length > 1 ? `Scanning ${files.length} PDFs…` : "Scanning PDF…");
+    const detail = h("div", { class: "mute small" }, (files.length > 1 ? files.length + " files" : files[0].name) + " · finding questions, options and answers. Scanned PDFs and AI parsing can take a few minutes.");
+    status.replaceChildren(h("div", { class: "loading", role: "status", "aria-live": "polite" }, h("div", { class: "spin" }), h("div", {}, title, detail)));
     drop.querySelectorAll("button").forEach(b => b.disabled = true);
-    lastFile = file;
-    const fd = new FormData(); fd.append("pdf", file);
+    lastFiles = files;
+    const fd = new FormData(); files.forEach(f => fd.append("pdf", f));
+    const onProgress = p => {
+      const fl = p.files || [];
+      if (p.stage === "checking" || !fl.length) { title.textContent = "Checking the PDFs…"; return; }
+      const done = fl.filter(f => f.state === "done" || f.state === "failed").length;
+      title.textContent = fl.length > 1 ? `Scanning PDFs… ${done} of ${fl.length} finished` : "Scanning PDF…";
+      detail.textContent = fl.map(f => `${f.name}: ${labels[f.state] || f.state}`).join(" · ");
+    };
     try {
-      const d = await runExtract(fd);
-      trackEvent("pdf_uploaded");
+      const d = await runExtract(fd, onProgress);
+      trackEvent("pdf_uploaded", { file_count: files.length });
       trackEvent("questions_generated", {
         question_count: Array.isArray(d.questions) ? d.questions.length : 0,
         extraction_method: d.method || "unknown",
@@ -194,11 +226,11 @@ function viewUpload(error = "") {
     } catch (e) { viewUpload(e.message || "Could not reach the server."); }
     finally { input.value = ""; }
   }
-  input.addEventListener("change", () => send(input.files[0]));
+  input.addEventListener("change", () => send(input.files));
   drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files[0]); });
-  show(0, h("div", { class: "card" }, h("h2", {}, "Upload your question PDF"), h("p", { class: "mute" }, "We'll find the questions, options and answers for you to check."), drop, input, status, cap));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); });
+  show(0, h("div", { class: "card" }, h("h2", {}, "Upload your question PDFs"), h("p", { class: "mute" }, "We'll find the questions, options and answers for you to check."), drop, input, status, cap));
 }
 
 /* ---------- 2. Verify ---------- */
@@ -286,7 +318,7 @@ function viewVerify() {
       }
       upd();
       return h("div", { class: "card" },
-        h("div", { class: "qhead" }, h("div", { class: "row" }, h("b", {}, `Question ${qi + 1}`), typeSel, hintTag, optTag, tag, aiTag),
+        h("div", { class: "qhead" }, h("div", { class: "row" }, h("b", {}, `Question ${qi + 1}`), q.source ? h("span", { class: "mute small" }, q.source) : null, typeSel, hintTag, optTag, tag, aiTag),
           h("button", { class: "danger", onclick: () => { questions.splice(qi, 1); render(); refresh(); } }, "Remove")),
         qt, q.images && q.images.length ? h("p", { class: "mute small", style: "margin:10px 0 0" }, q.snap ? "Question cut from the PDF as a picture (students see exactly this). Tick the correct option below:" : "Picture cut from the PDF (students see it with the question):") : null,
         figs(q), body, prev);
@@ -299,7 +331,7 @@ function viewVerify() {
     if (!confirm("Every question will be cut out of the PDF as a picture, with its options exactly as printed. You then tick the correct answers. This replaces the questions below, including any edits. Continue?")) return;
     picBtn.disabled = true;
     sugMsg.replaceChildren(h("span", { class: "spin sm" }), "Cutting questions out of the PDF…");
-    const fd = new FormData(); fd.append("pdf", lastFile); fd.append("mode", "pictures");
+    const fd = new FormData(); lastFiles.forEach(f => fd.append("pdf", f)); fd.append("mode", "pictures");
     try {
       const d = await runExtract(fd);
       trackEvent("questions_generated", {
@@ -339,7 +371,7 @@ function viewVerify() {
     h("div", { class: "card" }, h("h2", {}, "Check the extracted questions"), summary,
       h("p", { class: "small" }, "Read with: " + (meta.method || "Text")),
       (meta.notes || []).map(n => h("div", { class: "msg warnbox" }, n)),
-      h("div", { class: "row", style: "margin:8px 0" }, aiOn ? sugBtn : null, lastFile && meta.method !== "Pictures" ? picBtn : null, sugMsg),
+      h("div", { class: "row", style: "margin:8px 0" }, aiOn ? sugBtn : null, lastFiles.length && meta.method !== "Pictures" ? picBtn : null, sugMsg),
       h("p", { class: "mute small" }, "Fix parsing mistakes, set the question type (MCQ one answer, MSQ several answers, NAT typed number), and remove anything that isn't a question.")),
     list,
     h("div", { class: "card" }, h("h2", {}, "Test settings"),

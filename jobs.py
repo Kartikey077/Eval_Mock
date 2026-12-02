@@ -18,7 +18,7 @@ from quizparse import (best_text_parse, complete, has_options, image_based, need
                        parse_with_info, problems, quality_ok)
 
 log = logging.getLogger("mocktest")
-MAX_PAGES = int(os.getenv("MAX_PAGES", "70"))
+MAX_PAGES = int(os.getenv("MAX_PAGES", "100"))
 AI_USED = [False]  # set when this job called the AI (the web server counts it against the daily limit)
 
 
@@ -71,6 +71,30 @@ def pictures_response(doc, pages, filename, why=""):
     return jsonify(filename=filename, questions=qs, method="Pictures", notes=notes)
 
 
+def count(paths):
+    """Page count of every uploaded file (cheap: nothing is read). errors[i] is None or a message for the user."""
+    pages, errors = [], []
+    for p in paths:
+        try:
+            d = pymupdf.open(p)
+            try:
+                if d.needs_pass:
+                    pages.append(0)
+                    errors.append("This PDF is password-protected. Remove the password and upload it again.")
+                elif d.page_count == 0:
+                    pages.append(0)
+                    errors.append("This PDF has no pages.")
+                else:
+                    pages.append(d.page_count)
+                    errors.append(None)
+            finally:
+                d.close()
+        except Exception:
+            pages.append(0)
+            errors.append("This file could not be read as a PDF (it may be damaged).")
+    return jsonify(pages=pages, errors=errors)
+
+
 def extract(path, filename, mode="", ai_ok=True):
     notes, used = [], set()
     try:
@@ -78,6 +102,8 @@ def extract(path, filename, mode="", ai_ok=True):
     except Exception:
         log.exception("Could not open PDF %s", filename)
         return jsonify(error="This file could not be read as a PDF."), 400
+    if doc.needs_pass:
+        return jsonify(error="This PDF is password-protected. Remove the password and upload it again."), 400
     if doc.page_count == 0:
         return jsonify(error="This PDF has no pages."), 400
     if doc.page_count > MAX_PAGES:  # checked BEFORE any text is read
