@@ -95,7 +95,7 @@ def count(paths):
     return jsonify(pages=pages, errors=errors)
 
 
-def extract(path, filename, mode="", ai_ok=True):
+def extract(path, filename, mode="", ai_ok=True, max_pages=None):
     notes, used = [], set()
     try:
         doc = pymupdf.open(path)  # opened from disk: the PDF is never held in memory as one big bytes object
@@ -106,8 +106,10 @@ def extract(path, filename, mode="", ai_ok=True):
         return jsonify(error="This PDF is password-protected. Remove the password and upload it again."), 400
     if doc.page_count == 0:
         return jsonify(error="This PDF has no pages."), 400
-    if doc.page_count > MAX_PAGES:  # checked BEFORE any text is read
-        return jsonify(error=f"This PDF has {doc.page_count} pages. The limit is {MAX_PAGES}."), 400
+    limit = max_pages or MAX_PAGES
+    if doc.page_count > limit:  # checked BEFORE any text is read
+        more = f" Log in to upload up to {MAX_PAGES} pages." if limit < MAX_PAGES else ""
+        return jsonify(error=f"This PDF has {doc.page_count} pages. The limit is {limit}.{more}"), 400
     try:
         pages = [p.get_text("text") for p in doc]
     except Exception:

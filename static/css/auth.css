@@ -1,0 +1,11 @@
+/* auth.css - shared by login.html and signup.html (layout, fields, guest card). Page-only styles: login.css / signup.css */
+.auth-page main{max-width:440px;padding-top:32px}
+.auth-top{margin-bottom:20px}
+.auth-top a{color:inherit;text-decoration:none}
+.field{margin:12px 0}
+.field label{display:block;font-size:.9rem;color:var(--mute);margin-bottom:3px}
+.showpw{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--mute);margin:8px 0}
+.showpw input{width:auto}
+#submitBtn{width:100%;margin-top:6px}
+.switch-link{margin:14px 0 0;font-size:.95rem;text-align:center}
+.switch-link a{color:var(--accent)}

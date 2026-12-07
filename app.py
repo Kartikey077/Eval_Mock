@@ -28,6 +28,7 @@ if envfile.exists():  # must be read BEFORE llm / runner are imported: they read
             k, v = line.split("=", 1)
             os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
+import accounts  # noqa: E402
 import llm  # noqa: E402
 import runner  # noqa: E402
 
@@ -41,8 +42,10 @@ MAX_FILES = int(os.getenv("MAX_FILES", "10"))         # PDFs in one upload
 MAX_UPLOAD_MB = int(os.getenv("MAX_UPLOAD_MB", "120"))  # total size of one upload (nginx client_max_body_size must be >= this)
 AI_LIMIT = int(os.getenv("AI_DAILY_LIMIT", "40"))     # AI calls per visitor per day (protects the free quota)
 
+GUEST_PAGES = int(os.getenv("GUEST_MAX_PAGES", "30"))  # pages in TOTAL for a visitor who is not logged in
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
+accounts.init_app(app)  # login / sign-up (SQLite)
 
 _uses = {}
 _uses_lock = threading.Lock()
@@ -61,6 +64,11 @@ def ai_count(ip):
     with _uses_lock:
         _, n = _uses.get(ip, (day, 0))
         _uses[ip] = (day, n + 1)
+
+
+def page_limit():
+    """Guests get GUEST_PAGES; a logged-in user gets MAX_PAGES."""
+    return MAX_PAGES if accounts.current_user() else GUEST_PAGES
 
 
 def ocr_ready():
@@ -84,18 +92,33 @@ def on_error(e):
     return jsonify(error="Something went wrong on the server. Please try again."), 500
 
 
-@app.get("/")
-def home():
-    for p in (BASE / "static" / "index.html", BASE / "index.html"):
+def _page(name):
+    for p in (BASE / "static" / name, BASE / name):
         if p.exists():
             return send_file(p)
-    return "index.html not found. Put it in: " + str(BASE / "static" / "index.html"), 404
+    return f"{name} not found. Put it in: " + str(BASE / "static" / name), 404
+
+
+@app.get("/")
+def home():
+    return _page("index.html")
+
+
+@app.get("/login")
+def login_page():
+    return _page("login.html")
+
+
+@app.get("/signup")
+def signup_page():
+    return _page("signup.html")
 
 
 @app.get("/api/status")
 def status():
     return jsonify(ocr=ocr_ready(), ai=llm.available(), version=VERSION,
-                   limits=dict(pages=MAX_PAGES, files=MAX_FILES, mb=MAX_UPLOAD_MB, parallel=runner.MAX_JOBS))
+                   limits=dict(pages=page_limit(), files=MAX_FILES, mb=MAX_UPLOAD_MB, parallel=runner.MAX_JOBS),
+                   user=accounts.current_user(), guest_pages=GUEST_PAGES, user_pages=MAX_PAGES)
 
 
 JOBS = {}  # job id -> {"state", "t", "stage", "files", "payload", "code"}
@@ -130,7 +153,7 @@ def _merge(items, results):
             "method": ", ".join(methods) or "Text", "notes": notes}, 200
 
 
-def _work(jid, items, mode, ip):
+def _work(jid, items, mode, ip, max_pages):
     """items = [(temp path, original file name)]. Runs in a background thread of the web server."""
     job = JOBS[jid]
     try:
@@ -143,9 +166,10 @@ def _work(jid, items, mode, ip):
             return _finish(jid, {"error": " ".join(errs)}, 400)
         pages = payload["pages"]
         total = sum(pages)
-        if total > MAX_PAGES:
+        more = f" Log in to upload up to {MAX_PAGES} pages." if max_pages < MAX_PAGES else ""
+        if total > max_pages:
             detail = ", ".join(f"{n} ({c})" for (_p, n), c in zip(items, pages))
-            return _finish(jid, {"error": f"These PDFs have {total} pages in total, but the limit is {MAX_PAGES} pages for one upload. "
+            return _finish(jid, {"error": f"These PDFs have {total} pages in total, but the limit is {max_pages} pages for one upload.{more} "
                                           f"Pages per file: {detail}. Remove a PDF or split it, then try again."}, 400)
         for f, c in zip(job["files"], pages):
             f["pages"] = c
@@ -156,7 +180,7 @@ def _work(jid, items, mode, ip):
             path, name = items[idx]
             job["files"][idx]["state"] = "running"
             try:
-                res, rcode, ai_used = runner.run_job("extract", path=path, filename=name, mode=mode, ai_ok=ai_left(ip))
+                res, rcode, ai_used = runner.run_job("extract", path=path, filename=name, mode=mode, ai_ok=ai_left(ip), max_pages=max_pages)
                 if ai_used:
                     ai_count(ip)
             except Exception:
@@ -207,7 +231,7 @@ def extract():
     jid = uuid.uuid4().hex
     JOBS[jid] = {"state": "running", "t": now, "stage": "checking",
                  "files": [{"name": n, "pages": None, "state": "waiting"} for _, n in items]}
-    threading.Thread(target=_work, daemon=True, args=(jid, items, request.form.get("mode", ""), request.remote_addr)).start()
+    threading.Thread(target=_work, daemon=True, args=(jid, items, request.form.get("mode", ""), request.remote_addr, page_limit())).start()
     return jsonify(job=jid), 202
 
 
