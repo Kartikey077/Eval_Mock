@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10TDDMBVQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-10TDDMBVQ5');
+</script>
+
+<title>Log in · Mock Test Maker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b5e8c'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="/static/js/theme.js"></script>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/auth.css">
+<link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body class="auth-page login-page">
+<main>
+  <header class="auth-top"><h1><a href="/login">Mock Test Maker</a></h1></header>
+
+  <section class="card" id="loginCard">
+    <h2>Welcome back</h2>
+    <p class="mute">Log in to upload PDFs with up to <span data-limit="user">100</span> pages in total.</p>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+      <label class="showpw"><input type="checkbox" id="showPw"> Show password</label>
+      <div id="msg" role="alert"></div>
+      <button type="submit" id="submitBtn">Log in</button>
+    </form>
+    <p class="switch-link">New here? <a href="/signup">Create an account</a></p>
+  </section>
+
+  <section class="card guest-card" id="guestCard">
+    <b>Just want to try it?</b>
+    <p class="mute small">Guests can upload up to <span data-limit="guest">30</span> pages in total. Create an account any time to raise this to <span data-limit="user">100</span>.</p>
+    <button type="button" class="ghost" id="guestBtn">Continue as guest</button>
+  </section>
+</main>
+<script src="/static/js/auth-common.js"></script>
+<script src="/static/js/login.js"></script>
+</body>
+</html>
