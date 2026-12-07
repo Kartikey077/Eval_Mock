@@ -6,3 +6,6 @@ venv
 __pycache__
 *.pyc
 *.pdf
+.secret_key
+data.db
+
