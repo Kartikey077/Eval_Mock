@@ -55,6 +55,6 @@ function viewUpload(error = "") {
   drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
   drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); });
-  show(0, h("div", { class: "card" }, h("h2", {}, "Upload your question PDFs"), h("p", { class: "mute" }, "We'll find the questions, options and answers for you to check."), drop, input, status, cap));
+  show(0, h("div", { class: "card" }, h("h2", {}, "Upload your question PDFs"), h("p", { class: "mute" }, "We'll find the questions, options and answers for you to check."), practiceBanner(), drop, input, status, cap));
 }
 

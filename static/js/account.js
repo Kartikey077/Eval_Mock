@@ -1,5 +1,5 @@
 /* account.js - who is using the app: logged in, or guest. Draws the account button and its drop-down (index.html only). */
-let user = null, profile = null;  // user = email when logged in
+let user = null, profile = null, practiceDue = 0;  // user = email when logged in; practiceDue = questions due for practice
 const isGuest = () => !user && sessionStorage.getItem("guest");
 
 async function authApi(url, body) {
@@ -16,6 +16,8 @@ async function loadStatus() {
     profile = m.user || null; user = profile ? profile.email : null;
     if (s.limits) Object.assign(LIM, s.limits);
     LIM.guestPages = s.guest_pages || 30; LIM.userPages = s.user_pages || LIM.pages;
+    practiceDue = 0;
+    if (user) { try { practiceDue = (await api("/api/practice")).due; } catch {} }
   } catch {}
   authBar();
 }
@@ -56,6 +58,9 @@ function authBar() {
     h("div", { class: "mrow" }, "Member since " + new Date(profile.created * 1000).toLocaleDateString()),
     h("div", { class: "mrow" }, `Upload limit: ${LIM.userPages} pages`),
     themeRow(),
+    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewPractice(); } }, "Practice" + (practiceDue ? ` (${practiceDue} due)` : "")),
+    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewTopics(); } }, "My topics"),
+    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewHistory(); } }, "My results"),
     h("button", { class: "ghost mbtn", onclick: logout }, "Log out"),
   ] : [
     h("div", { class: "mname" }, "Guest"),

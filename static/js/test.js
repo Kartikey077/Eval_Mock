@@ -15,7 +15,8 @@ function startTest(n, shuffle, minutes, neg) {
       neg,
       left: minutes * 60,
       timer: null,
-      finished: false
+      finished: false,
+      id: (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random())  // lets the server ignore a repeated save
     };
 
     trackEvent("test_started", {
@@ -100,6 +101,7 @@ function finish(timeUp) {
     });
 
   viewResult(timeUp);
+  saveAttempt(score);  // save.js
 }
 
 

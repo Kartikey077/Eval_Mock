@@ -1,0 +1,11 @@
+/* topics.css - the "My topics" screen */
+.tsubject{display:flex;justify-content:space-between;gap:10px;margin:16px 0 2px;font-weight:700}
+.tsubject:first-child{margin-top:0}
+.trow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.tname{flex:1 1 180px;min-width:0;font-weight:600;word-break:break-word}
+.tsub{display:block;font-weight:400;font-size:.8rem;color:var(--mute)}
+.tbar{flex:1 1 90px;min-width:70px;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--ok)}
+.tbar.mid i{background:var(--warn)}
+.tbar.low i{background:var(--bad)}
+.tpct{min-width:105px;text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums}

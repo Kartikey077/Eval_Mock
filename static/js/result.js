@@ -42,6 +42,7 @@ function viewResult(timeUp) {
       timeUp ? h("div", { class: "msg warnbox" }, "Time is up. Your answers were submitted automatically.") : null,
       h("div", { class: "score" }, `${+score.toFixed(2)} / ${+total.toFixed(2)}`), h("div", { class: "mute" }, `${Math.max(0, Math.round(score / total * 100))}%`),
       h("div", { class: "stats" }, h("span", { style: "color:var(--ok)" }, `${c} correct`), h("span", { style: "color:var(--bad)" }, `${w} wrong`), h("span", { class: "mute" }, `${s} skipped`)),
+      h("div", { id: "saveNote", class: "small mute", style: "margin-top:10px" }),
       h("div", { class: "row", style: "margin-top:16px" },
         h("button", { onclick: () => startTest(T.n, T.shuffle, T.minutes, T.neg) }, "Retake test"),
         h("button", { class: "ghost", onclick: viewVerify }, "Edit questions"),

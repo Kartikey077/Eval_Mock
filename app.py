@@ -30,6 +30,8 @@ if envfile.exists():  # must be read BEFORE llm / runner are imported: they read
 
 import accounts  # noqa: E402
 import llm  # noqa: E402
+import results  # noqa: E402
+import topics  # noqa: E402
 import runner  # noqa: E402
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(),
@@ -46,6 +48,10 @@ GUEST_PAGES = int(os.getenv("GUEST_MAX_PAGES", "30"))  # pages in TOTAL for a vi
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 accounts.init_app(app)  # login / sign-up (SQLite)
+results.init_app(app)   # saved tests of logged-in users
+if os.getenv("BEHIND_PROXY") == "1":  # set in .env ONLY when nginx is the only way in: use the visitor's real IP
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 
 _uses = {}
 _uses_lock = threading.Lock()
@@ -112,6 +118,11 @@ def login_page():
 @app.get("/signup")
 def signup_page():
     return _page("signup.html")
+
+
+@app.get("/api/topics")
+def topic_list():
+    return jsonify(subjects=topics.groups())
 
 
 @app.get("/api/status")

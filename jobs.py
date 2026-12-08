@@ -11,6 +11,7 @@ import pymupdf
 import llm
 import ocr
 import snapshot
+import topics
 from figures import Pages, find_figures, question_bands
 from layout import find_layout
 from memutil import release_memory
@@ -206,6 +207,16 @@ def extract(path, filename, mode="", ai_ok=True, max_pages=None):
                     if not (ocr.available() or llm.available()) else "OCR/AI could not read the questions from the pictures. Try a clearer or larger scan.")
             notes.insert(0, "This PDF is made of page pictures, not text. " + todo)
         return jsonify(error=" ".join(notes) or "No questions found. Check that the PDF numbers its questions and lists options as (A) (B) (C) (D)."), 422
+
+    # 4. Topics: a subject + topic for every question (a failure here must never lose the questions)
+    try:
+        t = topics.assign(qs)
+        log.info("Topics: %s", t)
+        if t["found"] + t["auto"]:
+            notes.append(f"Topics were found automatically for {t['found'] + t['auto']} of {len(qs)} questions. "
+                         "Check the topic under each question and change any that are wrong.")
+    except Exception:
+        log.exception("Topic finding failed")
 
     # --- notes on the (possibly merged) result ---
     bad = sum(1 for q in qs if not complete(q))

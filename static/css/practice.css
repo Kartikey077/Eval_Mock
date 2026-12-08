@@ -1,0 +1,4 @@
+/* practice.css - practice from mistakes: the banner on the upload screen and the Practice screen */
+.practice{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pstats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 14px}
+.pstats b{display:block;font-size:1.6rem;line-height:1.2}

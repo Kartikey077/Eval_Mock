@@ -23,7 +23,9 @@ function setType(q, t) {
   }
   q.type = t;
 }
+let topicGroups = null;  // the topic list (loaded once) for the drop-down under each question
 function viewVerify() {
+  if (!topicGroups) api("/api/topics").then(d => { topicGroups = d.subjects; }).catch(() => {});
   const list = h("div", {}), summary = h("p", { class: "mute" }), msg = h("div", {});
   const startBtn = h("button", { onclick: begin }, "Start test");
   const cnt = h("input", { type: "number", min: 1, id: "cnt" });
@@ -56,6 +58,24 @@ function viewVerify() {
         h("p", { class: "mute small", style: "margin:0 0 4px" }, "Read-only. If you edit the question text above, this question switches to plain text."), qb);
       const typeSel = h("select", { "aria-label": "Question type", style: "width:auto", onchange: e => { q.hint = false; setType(q, e.target.value); render(); refresh(); } },
         TYPES.map(t => h("option", { value: t, selected: q.type === t }, t)));
+      // topic of this question (found automatically; change it if it is wrong). The long list is built when the menu is first opened.
+      const topicName = q.topic ? (q.subject && q.subject !== q.topic ? `${q.subject} › ${q.topic}` : q.topic) : "(no topic)";
+      const topicSel = h("select", { "aria-label": `Topic of question ${qi + 1}`, style: "width:auto;max-width:100%",
+        onchange: e => { const [s, t] = e.target.value.split("::"); q.subject = s || null; q.topic = t || null; } },
+        h("option", { value: `${q.subject || ""}::${q.topic || ""}` }, topicName));
+      let topicsBuilt = false;
+      const buildTopics = () => {
+        if (topicsBuilt || !topicGroups) return;
+        topicsBuilt = true;
+        const cur = `${q.subject || ""}::${q.topic || ""}`;
+        topicSel.replaceChildren(h("option", { value: "::" }, "(no topic)"),
+          ...topicGroups.map(g => h("optgroup", { label: g.subject }, g.topics.map(t => h("option", { value: `${g.subject}::${t}` }, t)))),
+          h("option", { value: "Other::Other" }, "Other"));
+        if (![...topicSel.options].some(o => o.value === cur)) topicSel.prepend(h("option", { value: cur }, topicName));  // e.g. an "Auto: ..." group
+        topicSel.value = cur;
+      };
+      topicSel.addEventListener("pointerdown", buildTopics); topicSel.addEventListener("focus", buildTopics);
+      const topicRow = h("div", { class: "row", style: "margin:8px 0 0" }, h("span", { class: "mute small" }, "Topic:"), topicSel);
       let body;
       if (q.type === "NAT") {
         q.answer = q.answer || { min: "", max: "" };
@@ -86,7 +106,7 @@ function viewVerify() {
       return h("div", { class: "card" },
         h("div", { class: "qhead" }, h("div", { class: "row" }, h("b", {}, `Question ${qi + 1}`), q.source ? h("span", { class: "mute small" }, q.source) : null, typeSel, hintTag, optTag, tag, aiTag),
           h("button", { class: "danger", onclick: () => { questions.splice(qi, 1); render(); refresh(); } }, "Remove")),
-        qt, q.images && q.images.length ? h("p", { class: "mute small", style: "margin:10px 0 0" }, q.snap ? "Question cut from the PDF as a picture (students see exactly this). Tick the correct option below:" : "Picture cut from the PDF (students see it with the question):") : null,
+        topicRow, qt, q.images && q.images.length ? h("p", { class: "mute small", style: "margin:10px 0 0" }, q.snap ? "Question cut from the PDF as a picture (students see exactly this). Tick the correct option below:" : "Picture cut from the PDF (students see it with the question):") : null,
         figs(q), body, prev);
     }));
   }
