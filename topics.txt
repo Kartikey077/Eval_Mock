@@ -1,0 +1,185 @@
+# topics.txt - the topic list. ONE topic per line:   Subject | Topic | keywords, separated by commas
+# Add or fix topics here with any text editor, then restart the server. More (and more specific) keywords = better results.
+# Keywords can be single words or short phrases. Plurals and endings (-s, -ing, -ed) are handled for you.
+# The list is by SUBJECT, not by exam, so one list serves JEE, NEET, GATE, NET/JRF, UPSC, SSC, RRB and other papers.
+
+# ---------------- Mathematics ----------------
+Mathematics | Sets, Relations and Functions | set, subset, relation, function, domain, range, injective, surjective, bijective, one-one, onto, equivalence relation, composition of functions
+Mathematics | Complex Numbers | complex number, modulus, argument, conjugate, imaginary, iota, argand, de moivre, cube root of unity, omega
+Mathematics | Quadratic Equations and Polynomials | quadratic, roots of the equation, discriminant, polynomial, sum of roots, product of roots, remainder theorem, factor theorem
+Mathematics | Sequences and Series | arithmetic progression, geometric progression, harmonic progression, nth term, common difference, common ratio, sum of series, AM GM
+Mathematics | Permutations and Combinations | permutation, combination, arrangements, ways to select, factorial, nCr, nPr, circular arrangement
+Mathematics | Binomial Theorem | binomial, expansion, coefficient of x, general term, pascal
+Mathematics | Matrices and Determinants | matrix, determinant, inverse of a matrix, adjoint, rank of a matrix, symmetric matrix, cramer, singular matrix
+Mathematics | Probability | probability, dice, coin, bayes, conditional probability, random variable, expected value, binomial distribution, independent events
+Mathematics | Statistics | mean, median, mode, standard deviation, variance, correlation, regression, frequency distribution
+Mathematics | Limits, Continuity and Differentiability | limit, continuity, continuous, differentiable, derivative, l'hospital, differentiation
+Mathematics | Applications of Derivatives | maxima, minima, tangent, normal, increasing function, decreasing function, rate of change, mean value theorem, rolle
+Mathematics | Integration | integral, integrate, definite integral, antiderivative, area under the curve, indefinite integral, integration by parts
+Mathematics | Differential Equations | differential equation, order and degree, general solution, particular solution, integrating factor, linear differential, variable separable
+Mathematics | Coordinate Geometry | straight line, slope, circle, parabola, ellipse, hyperbola, focus, directrix, eccentricity, locus, distance between points, centroid
+Mathematics | Vectors and 3D Geometry | vector, dot product, cross product, direction cosines, plane, skew lines, scalar triple product, unit vector
+Mathematics | Trigonometry | sin, cos, tan, trigonometric, inverse trigonometric, identity, height and distance, angle of elevation
+Mathematics | Linear Algebra | eigenvalue, eigenvector, vector space, linear independence, basis, dimension, null space, linear transformation, diagonalizable
+Mathematics | Calculus (Multivariable and Real Analysis) | partial derivative, gradient, multiple integral, double integral, lagrange, taylor series, convergence, real analysis, uniform continuity, series converges
+Mathematics | Numerical Methods | newton raphson, bisection, simpson, trapezoidal, interpolation, numerical integration, iteration method
+
+# ---------------- Physics ----------------
+Physics | Units and Measurements | dimensional formula, dimensions of, significant figures, least count, vernier, screw gauge, error in measurement
+Physics | Kinematics | velocity, acceleration, projectile, displacement, uniform acceleration, relative velocity, free fall, motion in a straight line, thrown vertically
+Physics | Laws of Motion and Friction | newton's law, friction, inclined plane, tension, pulley, normal reaction, force, momentum, impulse
+Physics | Work, Energy and Power | work done, kinetic energy, potential energy, power, conservation of energy, elastic collision, conservative force
+Physics | Rotational Motion | moment of inertia, torque, angular momentum, angular velocity, rolling, radius of gyration, centre of mass
+Physics | Gravitation | gravitational, escape velocity, orbital velocity, kepler, satellite, acceleration due to gravity
+Physics | Properties of Matter and Fluids | young's modulus, elasticity, stress, strain, viscosity, surface tension, bernoulli, pressure in fluid, buoyancy, capillary
+Physics | Thermodynamics and Kinetic Theory | heat, first law of thermodynamics, adiabatic, isothermal, carnot, ideal gas, specific heat, rms speed, kinetic theory, calorimetry, efficiency of engine, engine, heat engine, kelvin, reservoir, temperature
+Physics | Oscillations and Waves | simple harmonic motion, SHM, time period, wave, frequency, wavelength, doppler, standing wave, sound, resonance, beats
+Physics | Electrostatics | electric field, coulomb, capacitor, capacitance, electric potential, gauss law, dipole, charge
+Physics | Current Electricity | resistance, ohm's law, kirchhoff, wheatstone, potentiometer, drift velocity, emf, internal resistance
+Physics | Magnetism and Electromagnetic Induction | magnetic field, biot savart, ampere, solenoid, faraday, lenz, inductance, magnetic flux, galvanometer, induced emf
+Physics | Alternating Current and EM Waves | alternating current, LCR, reactance, impedance, transformer, electromagnetic wave, displacement current, rms current
+Physics | Ray Optics | lens, mirror, refraction, reflection, focal length, prism, total internal reflection, refractive index, telescope, microscope
+Physics | Wave Optics | interference, diffraction, young's double slit, polarization, fringe width, huygens, coherent
+Physics | Modern Physics | photoelectric, work function, de broglie, bohr model, hydrogen atom, nucleus, radioactive decay, half life, binding energy, nuclear fission, X-rays, photoelectron, photon, threshold frequency, stopping potential, electron volt
+Physics | Semiconductors and Electronic Devices | p-n junction, diode, transistor, rectifier, logic gates, semiconductor, doping, zener
+Physics | Classical and Quantum Mechanics (Advanced) | lagrangian, hamiltonian, schrodinger, wave function, operator, commutator, eigenstate, phase space, poisson bracket
+Physics | Statistical and Solid State Physics | partition function, bose einstein, fermi dirac, maxwell boltzmann, crystal lattice, brillouin, band gap, ensemble
+
+# ---------------- Chemistry ----------------
+Chemistry | Mole Concept and Stoichiometry | mole, molar mass, stoichiometry, limiting reagent, empirical formula, molarity, molality, avogadro, equivalent weight
+Chemistry | Atomic Structure | quantum number, orbital, electronic configuration, aufbau, hund, pauli, bohr, de broglie wavelength, shell, subshell
+Chemistry | Chemical Bonding | hybridization, VSEPR, bond order, molecular orbital, sigma bond, pi bond, dipole moment, ionic bond, covalent bond, hydrogen bonding, shape of molecule
+Chemistry | Periodic Table and Periodicity | ionization enthalpy, electron affinity, electronegativity, atomic radius, periodic trends, periodic table, groups and periods
+Chemistry | States of Matter and Solutions | ideal gas, van der waals, vapour pressure, raoult's law, colligative, osmotic pressure, boiling point elevation, freezing point depression, solution
+Chemistry | Chemical Thermodynamics | enthalpy, entropy, gibbs free energy, hess's law, heat of formation, spontaneous, internal energy, bond enthalpy
+Chemistry | Chemical and Ionic Equilibrium | equilibrium constant, le chatelier, Kp, Kc, pH, buffer, solubility product, ionic product, degree of dissociation, acid, base
+Chemistry | Electrochemistry and Redox | electrode potential, galvanic cell, nernst, electrolysis, conductivity, oxidation number, redox, faraday, standard reduction potential
+Chemistry | Chemical Kinetics | rate of reaction, order of reaction, rate constant, half life, activation energy, arrhenius, first order, catalyst
+Chemistry | Coordination Compounds | coordination, ligand, complex ion, crystal field, chelate, IUPAC name of complex, isomerism in complexes, werner
+Chemistry | Inorganic Chemistry (s, p, d, f Block) | alkali metal, alkaline earth, halogen, noble gas, transition metal, lanthanoid, oxide, extraction of metals, metallurgy, ores
+Chemistry | General Organic Chemistry | inductive effect, resonance, hyperconjugation, carbocation, nucleophile, electrophile, iupac name, isomerism, stereochemistry, chirality, optical isomer
+Chemistry | Hydrocarbons | alkane, alkene, alkyne, benzene, aromatic, markovnikov, addition reaction, free radical, ozonolysis
+Chemistry | Alcohols, Phenols, Ethers and Halides | alcohol, phenol, ether, alkyl halide, haloalkane, SN1, SN2, williamson, elimination reaction
+Chemistry | Aldehydes, Ketones, Acids and Amines | aldehyde, ketone, carboxylic acid, amine, aldol, cannizzaro, diazonium, grignard, esterification
+Chemistry | Biomolecules, Polymers and Everyday Chemistry | carbohydrate, protein, amino acid, vitamin, nucleic acid, polymer, nylon, bakelite, glucose, drug, detergent
+Chemistry | Surface and Environmental Chemistry | adsorption, colloid, emulsion, catalysis, smog, ozone depletion, greenhouse, water pollution
+Chemistry | Physical and Analytical Chemistry (Advanced) | spectroscopy, NMR, IR spectra, chromatography, titration, quantum chemistry, group theory, point group, selection rule, UV-visible
+
+# ---------------- Biology ----------------
+Biology | Cell Structure and Cell Division | cell, mitochondria, nucleus, ribosome, endoplasmic reticulum, golgi, mitosis, meiosis, cell cycle, cell membrane, organelle, crossing over
+Biology | Biomolecules and Enzymes | enzyme, protein, lipid, carbohydrate, amino acid, nucleotide, substrate, cofactor, michaelis menten, biomolecule
+Biology | Genetics and Heredity | mendel, allele, dominant, recessive, genotype, phenotype, dihybrid, linkage, pedigree, sex linked, chromosomal disorder, mutation, hardy weinberg
+Biology | Molecular Biology | DNA replication, transcription, translation, genetic code, operon, mRNA, tRNA, gene expression, lac operon, central dogma
+Biology | Evolution | evolution, natural selection, darwin, lamarck, speciation, fossil, homologous, analogous, genetic drift, origin of life
+Biology | Plant Anatomy and Morphology | root, stem, leaf, xylem, phloem, inflorescence, flower, seed, meristem, tissue, monocot, dicot
+Biology | Plant Physiology | photosynthesis, respiration in plants, transpiration, stomata, auxin, gibberellin, cytokinin, plant hormone, nitrogen fixation, mineral nutrition, calvin cycle, stomatal, apical dominance, abscisic acid, ethylene, plant growth regulator, guard cell
+Biology | Plant Kingdom and Diversity | algae, bryophyte, pteridophyte, gymnosperm, angiosperm, fungi, classification, taxonomy, binomial nomenclature, kingdom
+Biology | Animal Kingdom and Diversity | phylum, porifera, cnidaria, arthropoda, mollusca, chordata, annelida, echinodermata, vertebrate, invertebrate
+Biology | Human Digestion and Respiration | digestion, enzyme in saliva, stomach, small intestine, lungs, alveoli, breathing, oxygen transport, haemoglobin, respiratory volume
+Biology | Human Circulation and Excretion | heart, blood, artery, vein, cardiac cycle, ECG, kidney, nephron, urine, osmoregulation, lymph
+Biology | Neural and Chemical Coordination | neuron, nerve impulse, synapse, brain, reflex arc, hormone, pituitary, thyroid, insulin, endocrine, sense organ
+Biology | Locomotion and Support | muscle, skeleton, bone, joint, sliding filament, actin, myosin, contraction
+Biology | Reproduction and Development | reproduction, gametogenesis, fertilisation, embryo, menstrual cycle, pollination, double fertilisation, sexual reproduction, asexual, contraceptive, placenta
+Biology | Ecology and Environment | ecosystem, food chain, population, biodiversity, ecological succession, energy flow, nutrient cycle, conservation, pyramid, biome
+Biology | Biotechnology | recombinant DNA, restriction enzyme, PCR, vector, plasmid, transgenic, gene therapy, bt cotton, cloning, gel electrophoresis
+Biology | Human Health and Disease | immunity, antibody, vaccine, antigen, pathogen, malaria, AIDS, cancer, typhoid, allergy, drug abuse
+Biology | Microbiology and Biology in Human Welfare | bacteria, virus, antibiotic, fermentation, biogas, sewage treatment, probiotic, microbe, yeast, biofertilizer
+
+# ---------------- Computer Science ----------------
+Computer Science | Programming in C | pointer, array, function call, recursion, output of the following program, printf, structure, union, static variable, malloc, switch case, loop
+Computer Science | Arrays, Stacks and Queues | stack, queue, LIFO, FIFO, push, pop, enqueue, dequeue, circular queue, array, deque, infix, postfix, prefix
+Computer Science | Linked Lists, Trees and Graphs | linked list, binary tree, binary search tree, AVL, heap, tree traversal, inorder, preorder, postorder, spanning tree, BFS, DFS, graph, dijkstra, shortest path
+Computer Science | Sorting, Searching and Hashing | quick sort, merge sort, heap sort, binary search, hash table, collision, bubble sort, insertion sort, linear probing, hashing
+Computer Science | Algorithm Analysis and Design | time complexity, big O, recurrence, master theorem, dynamic programming, greedy, divide and conquer, np-complete, np-hard, asymptotic, knapsack, backtracking
+Computer Science | Theory of Computation | finite automata, DFA, NFA, regular expression, context free grammar, pushdown automata, turing machine, decidable, pumping lemma, regular language, undecidable, automaton, deterministic, regular grammar, language accepted
+Computer Science | Compiler Design | lexical analysis, parser, LL(1), LR, syntax tree, intermediate code, code optimization, symbol table, token, parsing, yacc
+Computer Science | Operating Systems | process, thread, scheduling, deadlock, semaphore, mutex, paging, virtual memory, page replacement, context switch, race condition, file system, round robin, banker's algorithm
+Computer Science | Database Management Systems | SQL, relational algebra, normalization, BCNF, functional dependency, transaction, ACID, serializability, ER diagram, primary key, foreign key, join, B+ tree, index, normal form
+Computer Science | Computer Networks | TCP, UDP, IP address, subnet, routing, OSI model, congestion control, ethernet, DNS, HTTP, router, MAC address, CRC, sliding window, bandwidth
+Computer Science | Computer Organization and Architecture | pipeline, cache memory, instruction set, addressing mode, CPU, memory hierarchy, hazard, RISC, cache miss, DMA, interrupt, clock cycle
+Computer Science | Digital Logic | boolean, karnaugh map, flip-flop, multiplexer, adder, combinational circuit, sequential circuit, logic gate, decoder, counter, minimization, number system conversion
+Computer Science | Discrete Mathematics and Logic | propositional logic, predicate logic, graph theory, lattice, group, poset, recurrence relation, pigeonhole, counting, boolean algebra, tautology, chromatic number
+Computer Science | Software Engineering and OOP | SDLC, waterfall, agile, UML, testing, coupling, cohesion, inheritance, polymorphism, encapsulation, class, object oriented, design pattern
+Computer Science | Computer Fundamentals and ICT | computer, input device, output device, MS Word, MS Excel, keyboard shortcut, short cut key, internet, email, ROM, RAM, operating system basics, generation of computers, software, hardware, byte
+
+# ---------------- Engineering (GATE branches, RRB JE) ----------------
+Engineering | Electric Circuits | KVL, KCL, thevenin, norton, superposition, transient, RLC circuit, two port network, resonance in circuits, network theorem
+Engineering | Electrical Machines | transformer, induction motor, synchronous machine, DC machine, alternator, slip, torque-speed, armature, efficiency of motor
+Engineering | Power Systems and Power Electronics | transmission line, load flow, fault analysis, circuit breaker, per unit, thyristor, rectifier circuit, inverter, converter, relay, power factor
+Engineering | Control Systems | transfer function, bode plot, nyquist, root locus, stability, routh hurwitz, feedback, PID controller, state space, poles and zeros
+Engineering | Signals and Systems | fourier transform, laplace transform, z-transform, convolution, LTI system, sampling theorem, impulse response, discrete time signal
+Engineering | Analog and Communication Electronics | op-amp, amplifier, BJT biasing, MOSFET, oscillator, modulation, AM, FM, noise figure, bandwidth of signal, PCM, antenna, SNR
+Engineering | Thermodynamics and Heat Transfer | rankine cycle, otto cycle, diesel cycle, refrigeration, COP, steam, conduction, convection, radiation, heat exchanger, enthalpy of steam
+Engineering | Fluid Mechanics and Machines | reynolds number, pipe flow, turbine, pump, boundary layer, bernoulli equation, head loss, viscous flow, centrifugal pump, manometer, laminar
+Engineering | Strength of Materials and Machine Design | bending moment, shear force, mohr's circle, beam, deflection, torsion, column buckling, shaft, stress concentration, fatigue, gear, bearing
+Engineering | Manufacturing and Industrial Engineering | casting, welding, machining, lathe, milling, forging, tolerance, CNC, PERT, CPM, inventory, EOQ, forecasting, linear programming
+Engineering | Structural and Concrete Engineering | RCC, reinforced concrete, prestressed, steel structure, truss, moment distribution, slab, influence line, limit state
+Engineering | Geotechnical, Water and Transport Engineering | soil, bearing capacity, consolidation, hydrology, irrigation, runoff, highway, pavement, traffic, surveying, theodolite, water treatment, BOD, sewage
+
+# ---------------- Aptitude (SSC, RRB, UPSC CSAT, GATE aptitude, NET Paper 1) ----------------
+Quantitative Aptitude | Percentages, Profit and Loss | percent, profit, loss, discount, marked price, cost price, selling price, gain
+Quantitative Aptitude | Ratio, Proportion and Mixtures | ratio, proportion, alligation, mixture, partnership, variation
+Quantitative Aptitude | Time, Speed and Distance | speed, train, boat, stream, km/h, distance travelled, relative speed, upstream, downstream, average speed
+Quantitative Aptitude | Time and Work | piece of work, complete the work, finish the work, finish together, work together, pipes and cisterns, days to complete, men can do, tank, wages, alone can do
+Quantitative Aptitude | Simple and Compound Interest | simple interest, compound interest, rate of interest, principal, per annum, amount after, installment
+Quantitative Aptitude | Number System and Simplification | HCF, LCM, divisible, remainder, prime number, factor, unit digit, simplify, BODMAS, surd, square root, fraction, decimal
+Quantitative Aptitude | Averages and Ages | average, mean of, ages of, present age, years ago, weighted average
+Quantitative Aptitude | Mensuration and Geometry | area, perimeter, volume, circumference, triangle, rectangle, cylinder, cone, sphere, radius, trapezium, angle bisector, similar triangles
+Quantitative Aptitude | Algebra and Equations | linear equation, simultaneous equations, find the value of x, identity, inequality
+Quantitative Aptitude | Data Interpretation | table, bar graph, pie chart, line graph, data given, caselet, the following data
+Quantitative Aptitude | Permutations and Probability (Aptitude) | in how many ways, arranged, selected from, probability of getting, committee, letters of the word
+Reasoning | Number and Alphabet Series | series, missing number, next term, alphabet series, letter series
+Reasoning | Coding-Decoding | coded as, code language, in a certain code, coded
+Reasoning | Blood Relations and Family Tree | related to, brother, sister, father, mother, uncle, nephew, family, blood relation, pointing to a photograph, daughter, son
+Reasoning | Direction and Distance | direction, north, south, east, west, turns left, turns right, walked
+Reasoning | Syllogism and Logical Deduction | syllogism, conclusions follow, assumption, inference, argument, statement and conclusion, some are, no one is
+Reasoning | Seating Arrangement and Puzzles | seated, row, circular table, facing, puzzle, floors, sits, immediate neighbour, schedule
+Reasoning | Analogy and Classification | analogy, odd one out, classification, is related to, in the same way as, which one is different
+Reasoning | Venn Diagrams (Reasoning) | venn, diagram represents the relationship, circles
+Reasoning | Non-verbal Reasoning | figure, mirror image, water image, paper folding, pattern, embedded figure, cube, counting of figures, missing figure
+Reasoning | Calendar, Clock and Ranking | calendar, day of the week, clock, minute hand, hour hand, rank, position from the top, leap year, order of ranking
+English Language | Grammar and Error Spotting | error, grammatically, correct form, fill in the blank with, preposition, article, tense, subject verb agreement, parts of speech, spot the error, voice, narration
+English Language | Vocabulary, Idioms and Word Usage | synonym, antonym, idiom, phrase, meaning of the word, one word substitution, spelling, homonym, closest in meaning, opposite in meaning
+English Language | Reading Comprehension | passage, according to the passage, author, tone, central idea, inferred, comprehension, paragraph, the passage suggests
+English Language | Sentence Arrangement and Cloze | rearrange, jumbled, para jumbles, cloze test, sentence improvement, sentence completion, order the sentences
+
+# ---------------- General Studies (UPSC, SSC GA, RRB GA, NET Paper 1) ----------------
+General Studies | Ancient and Medieval Indian History | harappan, vedic, maurya, gupta, buddhism, jainism, sultanate, mughal, akbar, chola, vijayanagara, ashoka, delhi sultanate, mahajanapada
+General Studies | Modern Indian History and Freedom Struggle | british, east india company, 1857, gandhi, congress, non-cooperation, quit india, swadeshi, partition, viceroy, governor general, revolt, nationalist, tilak
+General Studies | World History | french revolution, world war, industrial revolution, russian revolution, cold war, league of nations, colonialism, american revolution
+General Studies | Art, Culture and Heritage | classical dance, temple architecture, folk, handicraft, painting, unesco, festival, musical instrument, kathak, bharatanatyam, sculpture, monuments
+General Studies | Indian Polity and Constitution | constitution, article, fundamental rights, directive principles, parliament, lok sabha, rajya sabha, president, supreme court, amendment, preamble, governor, election commission, panchayati raj, schedule, writ
+General Studies | Governance, Public Policy and International Relations | government scheme, policy, bilateral, treaty, UN, summit, SAARC, BRICS, G20, WTO, IMF, public administration, RTI, e-governance, foreign policy
+General Studies | Indian Geography | river, mountain, plateau, monsoon, soil, himalaya, national park, state capital, delta, crop, dam, coastal, western ghats, indian state, lake, port
+General Studies | World and Physical Geography | continent, ocean, latitude, longitude, earthquake, volcano, climate zone, atmosphere, plate tectonics, desert, strait, rock, weathering, tides, ocean current
+General Studies | Indian Economy | GDP, inflation, fiscal policy, monetary policy, RBI, budget, tax, GST, banking, poverty, unemployment, five year plan, NITI Aayog, balance of payments, repo rate, subsidy, FDI
+General Studies | Environment, Ecology and Climate | biodiversity, climate change, protected area, wildlife sanctuary, convention, UNFCCC, endangered, IUCN, carbon, pollution, ramsar, global warming, forest, environment protection act
+General Studies | Science and Technology (General) | satellite, ISRO, missile, DRDO, nanotechnology, artificial intelligence, vaccine, biotechnology, nuclear energy, space mission, robotics, 5G, laser, general science, vitamin deficiency
+General Studies | Current Affairs, Awards and Sports | awarded, appointed, winner, tournament, cup, olympic, award, summit, launched, inaugurated, index, ranking, 2024, 2025, champion, medal, prize, nobel prize
+General Studies | Static GK (Books, Days, Capitals, Firsts) | author of, capital of, currency of, headquarters, first woman, first indian, national, day is celebrated, book written, dance form, nobel, father of
+General Studies | Social Issues and Welfare | poverty alleviation, education policy, health, women empowerment, social justice, reservation, tribal, welfare scheme, urbanisation, population, census
+
+# ---------------- UGC NET / JRF: Paper 1 and Paper 2 subjects ----------------
+Teaching and Research Aptitude | Teaching Aptitude | teaching, learner, teacher, pedagogy, classroom, evaluation, teaching method, learning, instructional, curriculum, motivation
+Teaching and Research Aptitude | Research Aptitude | research, hypothesis, sampling, thesis, research design, variable, qualitative, quantitative, survey, case study, plagiarism, citation, research methodology, ethics in research
+Teaching and Research Aptitude | Higher Education and Communication | UGC, NAAC, NEP, university, higher education, communication, barriers to communication, mass media, verbal communication, institution, accreditation
+Teaching and Research Aptitude | People, Development and Environment (NET) | sustainable development, natural resource, pollutant, disaster, energy resource, environmental policy, people and environment, renewable energy
+Commerce and Management | Accounting and Finance | balance sheet, journal, ledger, depreciation, financial statement, cost accounting, capital budgeting, working capital, dividend, cash flow, audit, goodwill
+Commerce and Management | Management and Organisation | planning, organising, leadership, motivation theory, maslow, HRM, marketing mix, strategic management, organisational behaviour, mintzberg, SWOT, recruitment
+Commerce and Management | Business Law, Banking and Marketing | contract act, negotiable instrument, companies act, banking regulation, consumer protection, insurance, marketing research, brand, product life cycle, sales
+Economics | Microeconomics and Macroeconomics | demand, supply, elasticity, indifference curve, market structure, monopoly, national income, IS-LM, multiplier, consumption function, game theory, utility
+Economics | Development, International and Public Economics | economic growth, trade theory, comparative advantage, balance of trade, exchange rate, public finance, human development, econometrics, cost benefit
+Education and Psychology | Educational Studies | educational philosophy, curriculum development, inclusive education, vygotsky, piaget, bloom taxonomy, constructivism, guidance and counselling, education commission, assessment
+Education and Psychology | Psychology | cognition, personality, behaviourism, memory, intelligence, psychoanalysis, abnormal psychology, conditioning, perception, social psychology, psychometric
+Social Sciences | Political Science and Public Administration | state, sovereignty, political theory, liberalism, marxism, comparative politics, bureaucracy, new public management, federalism, democracy, rawls, public policy
+Social Sciences | Sociology, Anthropology and Social Work | caste, class, social stratification, durkheim, weber, social change, kinship, tribe, ethnography, social work, community organisation, marx alienation
+Social Sciences | Philosophy, Religion and Law | epistemology, metaphysics, ethics, vedanta, buddhist philosophy, nyaya, jurisprudence, tort, criminal law, constitutional law, IPC, evidence act, contract law
+Social Sciences | History, Archaeology and Geography (Advanced) | historiography, archaeology, epigraphy, regional geography, geomorphology, population geography, remote sensing, GIS, cartography
+Humanities | English Literature | poet, novel, shakespeare, romantic, victorian, modernism, literary criticism, drama, sonnet, postcolonial, narrative, wordsworth, eliot
+Humanities | Library, Mass Communication and Journalism | library classification, cataloguing, colon classification, ranganathan, journalism, news, media, advertising, public relations, broadcasting, ISBN
+Humanities | Arts, Music, Home Science and Physical Education | raga, tala, painting, art history, nutrition, textile, child development, sports training, exercise physiology, kinesiology, yoga
+Life Sciences | Cell, Genetics and Biochemistry (Advanced) | signal transduction, gene regulation, chromatin, metabolic pathway, glycolysis, krebs cycle, oxidative phosphorylation, protein folding, cell cycle checkpoint, apoptosis
+Life Sciences | Ecology, Evolution and Applied Biology | population genetics, community ecology, phylogeny, behavioural ecology, conservation biology, biostatistics, immunology, developmental biology, biodiversity hotspot
+Earth and Environmental Sciences | Earth, Atmospheric and Environmental Science | geology, mineral, igneous, metamorphic, stratigraphy, seismology, meteorology, oceanography, geochemistry, environmental impact assessment, pollution control, ecosystem services
+Mathematical Sciences | Advanced Mathematics (NET) | group theory, ring, field, topology, metric space, measure theory, complex analysis, ODE, PDE, abstract algebra, functional analysis, operations research, linear programming
+Electronic and Physical Sciences | Electronics and Condensed Matter (NET) | op-amp, microprocessor, 8085, 8086, digital electronics, VLSI, solid state, superconductivity, nuclear physics, particle physics, laser physics

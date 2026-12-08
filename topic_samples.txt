@@ -1,0 +1,63 @@
+# Sample questions to test the topic finder:  Subject | Topic | question text   (add lines from YOUR real papers, then run: python topic_tools.py check)
+Physics | Kinematics | A ball is thrown vertically upward with a velocity of 20 m/s. Find the maximum height reached.
+Physics | Rotational Motion | A solid sphere of mass M and radius R rolls without slipping. Find its moment of inertia about the axis through the centre of mass.
+Physics | Electrostatics | Two point charges separated by a distance r exert a Coulomb force F on each other. What happens to the electric field if the distance is doubled?
+Physics | Current Electricity | In a Wheatstone bridge the resistances are 10, 20, 30 and x ohm. Find x for balance.
+Physics | Modern Physics | The work function of a metal is 2 eV. Light of wavelength 400 nm falls on it. Find the maximum kinetic energy of photoelectrons.
+Physics | Ray Optics | A convex lens of focal length 20 cm forms an image of an object placed 30 cm away. Find the image distance.
+Physics | Thermodynamics and Kinetic Theory | A Carnot engine works between 400 K and 300 K. Find its efficiency.
+Chemistry | Chemical Bonding | What is the hybridization of the central atom and shape of the SF4 molecule according to VSEPR theory?
+Chemistry | Chemical Kinetics | The rate constant of a first order reaction is 0.0693 per minute. Find its half life.
+Chemistry | Electrochemistry and Redox | Calculate the standard electrode potential of the galvanic cell using the Nernst equation.
+Chemistry | General Organic Chemistry | Arrange the carbocations in order of stability considering inductive effect and hyperconjugation.
+Chemistry | Mole Concept and Stoichiometry | How many moles of oxygen are needed to react completely with 2 moles of propane? Find the limiting reagent.
+Chemistry | Coordination Compounds | Write the IUPAC name of the complex ion [Co(NH3)6]3+ and identify the ligand.
+Mathematics | Matrices and Determinants | If A is a 3x3 matrix with determinant 5, find the determinant of its adjoint.
+Mathematics | Integration | Evaluate the definite integral of x sin x from 0 to pi using integration by parts.
+Mathematics | Probability | Two dice are thrown simultaneously. What is the probability that the sum is 8?
+Mathematics | Complex Numbers | Find the modulus and argument of the complex number 1 + i.
+Mathematics | Coordinate Geometry | Find the eccentricity and focus of the ellipse x^2/25 + y^2/16 = 1.
+Mathematics | Linear Algebra | Find the eigenvalues of the matrix [[2,1],[1,2]]. Is it diagonalizable?
+Biology | Genetics and Heredity | In a dihybrid cross between two heterozygous pea plants, what is the phenotypic ratio according to Mendel?
+Biology | Plant Physiology | Which hormone promotes stomatal closure and what is the role of auxin in apical dominance?
+Biology | Cell Structure and Cell Division | During which phase of meiosis does crossing over occur in the cell?
+Biology | Human Circulation and Excretion | Which part of the nephron is responsible for the reabsorption of glucose in the kidney?
+Biology | Biotechnology | Which restriction enzyme and vector plasmid are used in recombinant DNA technology?
+Biology | Ecology and Environment | In an ecosystem the energy flow in a food chain follows which pyramid?
+Computer Science | Arrays, Stacks and Queues | The postfix expression is evaluated using a stack. What is the result after the push and pop operations?
+Computer Science | Operating Systems | Consider a system with round robin scheduling and a time quantum of 4 ms. Find the average waiting time of the processes.
+Computer Science | Database Management Systems | Which normal form removes transitive dependency? Consider the functional dependencies of the relation.
+Computer Science | Computer Networks | A host uses TCP with a sliding window protocol. What is the maximum throughput if the bandwidth is 1 Mbps?
+Computer Science | Theory of Computation | Which of the following languages is accepted by a deterministic finite automaton and is regular?
+Computer Science | Algorithm Analysis and Design | The recurrence T(n) = 2T(n/2) + n solves to which time complexity using the master theorem?
+Computer Science | Digital Logic | Minimize the Boolean function using a Karnaugh map. How many flip-flops are needed for the counter?
+Computer Science | Computer Fundamentals and ICT | Which of the following is an output device? The short cut key for copy in MS Word is
+Quantitative Aptitude | Time, Speed and Distance | A train 150 m long passes a pole in 15 seconds. Find its speed in km/h.
+Quantitative Aptitude | Percentages, Profit and Loss | A shopkeeper marks an article 20% above cost price and gives a discount of 10%. Find the profit percent.
+Quantitative Aptitude | Time and Work | A can do a piece of work in 10 days and B in 15 days. In how many days will they finish it together?
+Quantitative Aptitude | Simple and Compound Interest | Find the compound interest on Rs 5000 at 10% per annum for 2 years.
+Quantitative Aptitude | Mensuration and Geometry | The radius of a cylinder is 7 cm and height 10 cm. Find its volume and curved surface area.
+Quantitative Aptitude | Data Interpretation | The pie chart shows the expenditure of a company. Based on the data given in the table, find the percentage of salary.
+Reasoning | Coding-Decoding | In a certain code language MANGO is written as NBOHP. How is APPLE written in that code?
+Reasoning | Blood Relations and Family Tree | Pointing to a photograph, Ravi said, she is the daughter of my father's only son. How is she related to Ravi?
+Reasoning | Seating Arrangement and Puzzles | Eight friends are seated around a circular table facing the centre. Who sits immediate neighbour to A?
+Reasoning | Syllogism and Logical Deduction | Statements: All cats are dogs. Some dogs are rats. Conclusions: I. Some cats are rats. II. Some rats are dogs.
+Reasoning | Calendar, Clock and Ranking | What is the angle between the minute hand and hour hand at 3:30? Which day of the week was 15 August 1947?
+English Language | Grammar and Error Spotting | Spot the error in the following sentence: He do not goes to school regularly because of the wrong tense.
+English Language | Vocabulary, Idioms and Word Usage | Choose the word closest in meaning (synonym) to the word BENEVOLENT.
+English Language | Reading Comprehension | Read the passage carefully and answer: According to the passage, what is the central idea of the author?
+General Studies | Indian Polity and Constitution | Which article of the Constitution deals with the fundamental right to equality? Consider the writs the Supreme Court can issue.
+General Studies | Ancient and Medieval Indian History | The Harappan civilization and the Mauryan emperor Ashoka are associated with which of the following?
+General Studies | Modern Indian History and Freedom Struggle | The Quit India Movement was launched by Gandhi in which year, during the viceroyalty of Lord Linlithgow?
+General Studies | Indian Geography | Which river forms a delta in the Sundarbans? Consider the monsoon and western ghats of India.
+General Studies | Indian Economy | Which of the following is the effect of an increase in the repo rate by the RBI on inflation and GDP?
+General Studies | Environment, Ecology and Climate | The Ramsar Convention is related to which of the following? Consider biodiversity and protected areas.
+General Studies | Current Affairs, Awards and Sports | Who was awarded the Nobel prize this year? Which country hosted the Olympic tournament in 2024?
+Teaching and Research Aptitude | Research Aptitude | A researcher formulates a hypothesis and selects a sampling method for the survey. Which of the following is a qualitative research design?
+Teaching and Research Aptitude | Teaching Aptitude | Which teaching method is most effective for a learner in the classroom to improve motivation?
+Commerce and Management | Accounting and Finance | While preparing a balance sheet, depreciation is charged on which asset? Calculate the working capital.
+Economics | Microeconomics and Macroeconomics | If the price elasticity of demand is greater than 1, what happens to total revenue when price falls? Consider the indifference curve.
+Social Sciences | Political Science and Public Administration | According to Rawls, justice as fairness; which theory describes federalism and sovereignty in the state?
+Engineering | Control Systems | The open loop transfer function has poles at -1 and -2. Determine the stability using the Routh Hurwitz criterion.
+Engineering | Fluid Mechanics and Machines | The Reynolds number of a pipe flow is 1500. Is the flow laminar? Find the head loss.
+Life Sciences | Cell, Genetics and Biochemistry (Advanced) | Which step of glycolysis is regulated by phosphofructokinase and how does oxidative phosphorylation produce ATP?

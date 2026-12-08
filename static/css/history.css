@@ -1,0 +1,6 @@
+/* history.css - the "My results" screen */
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.hrow:first-child{border-top:0}
+.hname{font-weight:600;word-break:break-word}
+.hmeta{font-size:.85rem;color:var(--mute)}
+.hscore{font-weight:700;font-variant-numeric:tabular-nums}

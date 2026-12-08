@@ -4,3 +4,5 @@ pytesseract
 pillow
 requests
 gunicorn
+# topic finding by meaning (optional but recommended; without it the keyword method is used)
+fastembed
