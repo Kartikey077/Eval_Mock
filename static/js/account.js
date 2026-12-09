@@ -58,9 +58,7 @@ function authBar() {
     h("div", { class: "mrow" }, "Member since " + new Date(profile.created * 1000).toLocaleDateString()),
     h("div", { class: "mrow" }, `Upload limit: ${LIM.userPages} pages`),
     themeRow(),
-    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewPractice(); } }, "Practice" + (practiceDue ? ` (${practiceDue} due)` : "")),
-    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewTopics(); } }, "My topics"),
-    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewHistory(); } }, "My results"),
+    h("button", { class: "ghost mbtn", onclick: () => { closeMenu(); viewProgress(); } }, "My progress" + (practiceDue ? ` (${practiceDue} due)` : "")),
     h("button", { class: "ghost mbtn", onclick: logout }, "Log out"),
   ] : [
     h("div", { class: "mname" }, "Guest"),

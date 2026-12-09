@@ -1,0 +1,65 @@
+/* authfx.css - look of login.html and signup.html: the dot-field canvas, the glass cards, spacing and type.
+   Load AFTER auth.css. Colours still come from base.css, so dark mode works unchanged. */
+
+/* ---------- the canvas sits behind everything and never takes the pointer ---------- */
+.fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ---------- layout: the form is centred in the screen, content stays inside the safe areas ---------- */
+.auth-page main{
+  position:relative;z-index:1;
+  min-height:100dvh;
+  display:flex;flex-direction:column;justify-content:center;
+  padding-block:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-bottom));
+  padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
+}
+/* gaps: 12px inside a group, 24px between groups */
+.auth-top{margin-bottom:24px}
+.auth-page .card{margin-bottom:24px}
+.auth-page .card:last-child{margin-bottom:0}
+.field{margin:0 0 12px}
+.showpw{margin:0 0 12px}
+.switch-link{margin-top:20px}
+#submitBtn{margin-top:4px}
+
+/* ---------- surfaces: shadow for depth, transparent border keeps an edge in forced-colors mode ---------- */
+.auth-page .card{
+  padding:20px;
+  border:1px solid transparent;border-radius:14px;
+  background:var(--card);
+  background:color-mix(in srgb,var(--card) 86%,transparent);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px oklch(0 0 0 / .06),0 1px 2px oklch(0 0 0 / .06),0 8px 24px oklch(0 0 0 / .08);
+}
+:root[data-theme="dark"] .auth-page .card{
+  box-shadow:0 0 0 1px oklch(1 0 0 / .08),0 1px 2px oklch(0 0 0 / .3),0 8px 24px oklch(0 0 0 / .35);
+}
+@media (forced-colors:active){.auth-page .card{border-color:CanvasText}}
+
+/* inputs and buttons: one radius, comfortable height, 16px text so iOS does not zoom */
+.auth-page .field input,.auth-page #submitBtn,.auth-page .guest-card button{border-radius:8px;min-height:44px}
+.auth-page .field input{padding:10px 12px;font-size:1rem}
+.auth-page .field input:focus-visible{border-color:var(--accent)}
+.auth-page .guest-card button{width:100%;margin-top:4px}
+
+/* ---------- type ---------- */
+.auth-top h1{font-size:1.5rem;font-weight:700;line-height:1.2;letter-spacing:-.015em}
+.auth-page .card h2{font-size:1.25rem;font-weight:700;line-height:1.25;margin-bottom:6px;text-wrap:balance}
+.auth-page .card p{text-wrap:pretty}
+.auth-page .card h2 + p{margin:0 0 20px}
+.guest-card b{display:block;margin-bottom:4px}
+.guest-card p{margin:0 0 12px}
+
+/* ---------- short screens (laptops): tighten the gaps so login AND sign-up fit in one screen without scrolling ---------- */
+@media (max-height:820px){
+  .auth-page main{padding-block:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-bottom))}
+  .auth-top{margin-bottom:12px}
+  .auth-page .card{padding:16px;margin-bottom:12px}
+  .auth-page .card h2 + p{margin-bottom:12px}
+  .field{margin-bottom:8px}
+  .field label{margin-bottom:2px}
+  .auth-page .field input,.auth-page #submitBtn,.auth-page .guest-card button{min-height:40px}
+  .showpw{margin-bottom:8px}
+  .switch-link{margin-top:12px}
+  .guest-card p{display:none}
+  .guest-card b{margin-bottom:8px}
+}

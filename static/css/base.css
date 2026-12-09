@@ -1,20 +1,22 @@
 /* base.css - used by EVERY page: colours (light + dark), reset, buttons, inputs, cards, messages.
    Dark mode: theme.js sets <html data-theme="dark">. Change colours here only. */
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#d9dee5;--accent:#1b5e8c;--accent-d:#134767;--ok:#12703f;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6;color-scheme:light}
-:root[data-theme="dark"]{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mute:#9aa6b5;--line:#2c3541;--accent:#5aa9e0;--accent-d:#8cc3ec;--ok:#5fd08f;--okbg:#14301f;--bad:#ff8d85;--badbg:#3a1c1a;--warn:#f2c14e;--warnbg:#33290f;color-scheme:dark}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#d9dee5;--accent:#1b5e8c;--accent-d:#134767;--ok:#12703f;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6;--on-accent:#fff;color-scheme:light}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1b212a;--ink:#e8ecf1;--mute:#9aa6b5;--line:#2c3541;--accent:#5aa9e0;--accent-d:#8cc3ec;--ok:#5fd08f;--okbg:#14301f;--bad:#ff8d85;--badbg:#3a1c1a;--warn:#f2c14e;--warnbg:#33290f;--on-accent:#0b1822;color-scheme:dark}
 *{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
-h1{font-size:1.4rem;margin:0}h2{font-size:1.25rem;margin:0 0 4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px}
+h1{font-size:1.4rem;line-height:1.2;margin:0}h2{font-size:1.25rem;line-height:1.25;margin:0 0 4px;text-wrap:balance}
+p{text-wrap:pretty}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
 .mute{color:var(--mute)}.small{font-size:.9rem}
-button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:9px 18px}
-button:hover{background:var(--accent-d)}
-button.ghost{background:transparent;color:var(--accent)}button.ghost:hover{background:var(--bg)}
+button,.btn{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:9px 18px;-webkit-tap-highlight-color:transparent}
+button.ghost{background:transparent;color:var(--accent)}
+@media (hover:hover){button:hover{background:var(--accent-d)}button.ghost:hover{background:var(--bg)}}
 button.danger{border-color:var(--bad);color:var(--bad);background:transparent;padding:5px 12px;font-size:.9rem}
 button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-input[type=text],input[type=email],input[type=password],input[type=number],textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+input[type=text],input[type=email],input[type=password],input[type=number],textarea,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
 textarea{resize:vertical;min-height:60px}
 .msg{padding:10px 14px;border-radius:8px;margin:12px 0;font-size:.95rem}
 .err{background:var(--badbg);color:var(--bad)}.warnbox{background:var(--warnbg);color:var(--warn)}

@@ -212,9 +212,6 @@ def extract(path, filename, mode="", ai_ok=True, max_pages=None):
     try:
         t = topics.assign(qs)
         log.info("Topics: %s", t)
-        if t["found"] + t["auto"]:
-            notes.append(f"Topics were found automatically for {t['found'] + t['auto']} of {len(qs)} questions. "
-                         "Check the topic under each question and change any that are wrong.")
     except Exception:
         log.exception("Topic finding failed")
 

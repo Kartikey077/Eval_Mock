@@ -1,0 +1,6 @@
+/* progress.css - the "My progress" screen: tabs and the Practice rows (Topics and Tests rows are in topics.css / history.css) */
+.tabs{display:flex;gap:6px;margin:12px 0 0}
+.tabs button{flex:1;background:transparent;color:var(--accent)}
+.tabs button.on{background:var(--accent);color:var(--on-accent)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.pname{flex:1 1 180px;min-width:0;font-weight:600;word-break:break-word}

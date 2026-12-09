@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-10TDDMBVQ5"></script>
@@ -19,8 +19,10 @@
 <link rel="stylesheet" href="/static/css/base.css">
 <link rel="stylesheet" href="/static/css/auth.css">
 <link rel="stylesheet" href="/static/css/signup.css">
+<link rel="stylesheet" href="/static/css/authfx.css">
 </head>
 <body class="auth-page signup-page">
+<canvas id="fx" class="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"></canvas>
 <main>
   <header class="auth-top"><h1><a href="/login">Mock Test Maker</a></h1></header>
 
@@ -47,5 +49,6 @@
 </main>
 <script src="/static/js/auth-common.js"></script>
 <script src="/static/js/signup.js"></script>
+<script src="/static/js/authfx.js"></script>
 </body>
 </html>

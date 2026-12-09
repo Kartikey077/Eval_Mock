@@ -12,7 +12,7 @@ from flask import Blueprint, jsonify, request, session
 import accounts
 
 bp = Blueprint("results", __name__)
-KEEP = ("type", "question", "options", "answer", "explanation", "images", "blocks", "snap", "topic", "subject", "topic_auto")  # what is stored of a question
+KEEP = ("type", "question", "options", "answer", "explanation", "images", "blocks", "snap", "topic", "subject", "topic_auto", "source")  # what is stored of a question
 MAX_QUESTIONS = 500            # per test
 MAX_BODY = 30 * 1024 * 1024    # bytes per save (pictures make questions big)
 DAY = 86400
@@ -23,7 +23,7 @@ GAPS = [1, 3, 7, 14]           # days until a mistake comes back: box 1, 2, 3, 4
 # attempts  : one row per finished test.   answers : one row per question in a test (status c / w / s, and what was picked).
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS questions(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  qkey TEXT NOT NULL, data TEXT NOT NULL, topic TEXT, subject TEXT, UNIQUE(user_id, qkey));
+  qkey TEXT NOT NULL, data TEXT NOT NULL, topic TEXT, subject TEXT, paper TEXT, UNIQUE(user_id, qkey));
 CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   token TEXT, paper TEXT, score REAL, total INTEGER, correct INTEGER, wrong INTEGER, skipped INTEGER,
   minutes INTEGER, neg REAL, created INTEGER, UNIQUE(user_id, token));
@@ -51,6 +51,10 @@ def init_app(app):
     c.executescript(SCHEMA)
     if "subject" not in [r[1] for r in c.execute("PRAGMA table_info(questions)")]:  # database from before topics
         c.execute("ALTER TABLE questions ADD COLUMN subject TEXT")
+    if "paper" not in [r[1] for r in c.execute("PRAGMA table_info(questions)")]:  # database from before papers: use the paper of the last real test
+        c.execute("ALTER TABLE questions ADD COLUMN paper TEXT")
+        c.execute("UPDATE questions SET paper = (SELECT t.paper FROM answers a JOIN attempts t ON t.id = a.attempt_id "
+                  "WHERE a.question_id = questions.id AND t.paper NOT LIKE 'Practice%' ORDER BY a.id DESC LIMIT 1)")
     if fresh:
         c.execute(BACKFILL)
     c.commit()
@@ -108,6 +112,7 @@ def save_attempt():
         row = db.execute("SELECT id FROM attempts WHERE user_id=? AND token=?", (uid, token)).fetchone()
         if row:
             return jsonify(id=row["id"], duplicate=True)
+    practice, paper_name = bool(d.get("practice")), str(d.get("paper") or "Test")[:120]  # a practice round keeps the questions' own paper
     try:
         score, minutes, neg = float(d.get("score", 0)), int(d.get("minutes") or 0), float(d.get("neg") or 0)
     except (TypeError, ValueError):
@@ -118,7 +123,7 @@ def save_attempt():
         if not isinstance(q, dict) or st not in n or not isinstance(q.get("question"), str):
             continue
         q = {k: q[k] for k in KEEP if k in q}
-        for k in ("topic", "subject", "topic_auto"):  # text or nothing
+        for k in ("topic", "subject", "topic_auto", "source"):  # text or nothing
             q[k] = str(q[k])[:120] if isinstance(q.get(k), str) and q[k].strip() else None
         clean.append((q, st, json.dumps(it.get("picked"))[:500]))
         n[st] += 1
@@ -126,15 +131,17 @@ def save_attempt():
         return jsonify(error="Nothing to save."), 400
     total = len(clean)
     cur = db.execute("INSERT INTO attempts(user_id,token,paper,score,total,correct,wrong,skipped,minutes,neg,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                     (uid, token, str(d.get("paper") or "Test")[:120], max(-total, min(total, score)), total,
+                     (uid, token, paper_name, max(-total, min(total, score)), total,
                       n["c"], n["w"], n["s"], max(0, minutes), neg, int(time.time())))
     aid = cur.lastrowid
     now = int(time.time())
     for q, st, picked in clean:
         key = qkey(q)
-        db.execute("INSERT INTO questions(user_id,qkey,data,topic,subject) VALUES(?,?,?,?,?) ON CONFLICT(user_id,qkey) DO UPDATE SET "
-                   "data=excluded.data, topic=COALESCE(excluded.topic, questions.topic), subject=COALESCE(excluded.subject, questions.subject)",
-                   (uid, key, json.dumps(q), q["topic"], q["subject"]))
+        paper = None if practice else (q["source"] or paper_name)  # the PDF the question came from (file name)
+        db.execute("INSERT INTO questions(user_id,qkey,data,topic,subject,paper) VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,qkey) DO UPDATE SET "
+                   "data=excluded.data, topic=COALESCE(excluded.topic, questions.topic), subject=COALESCE(excluded.subject, questions.subject), "
+                   "paper=COALESCE(excluded.paper, questions.paper)",
+                   (uid, key, json.dumps(q), q["topic"], q["subject"], paper))
         qid = db.execute("SELECT id FROM questions WHERE user_id=? AND qkey=?", (uid, key)).fetchone()["id"]
         db.execute("INSERT INTO answers(attempt_id,question_id,status,picked) VALUES(?,?,?,?)", (aid, qid, st, picked))
         _review(db, uid, qid, st, now)
@@ -161,43 +168,54 @@ def delete_attempt(aid):
     return (jsonify(ok=True), 200) if cur.rowcount else (jsonify(error="Not found."), 404)
 
 
+PAPER = "COALESCE(x.paper, 'Unknown paper')"  # the paper (PDF) a question came from
+
+
 @bp.get("/api/practice")
 @login_required
 def practice_info():
     uid, db, now = session["uid"], accounts.db(), int(time.time())
     one = lambda sql, *a: db.execute(sql, (uid, *a)).fetchone()[0]
+    papers = [dict(r) for r in db.execute(
+        f"SELECT {PAPER} AS paper, COUNT(*) AS tracked, SUM(r.due <= ?) AS due FROM review r JOIN questions x ON x.id = r.question_id "
+        f"WHERE r.user_id=? GROUP BY {PAPER} ORDER BY due DESC, tracked DESC", (now, uid))]
     return jsonify(due=one("SELECT COUNT(*) FROM review WHERE user_id=? AND due<=?", now),
                    tracked=one("SELECT COUNT(*) FROM review WHERE user_id=?"),
-                   next_due=one("SELECT MIN(due) FROM review WHERE user_id=? AND due>?", now))
+                   next_due=one("SELECT MIN(due) FROM review WHERE user_id=? AND due>?", now), papers=papers)
 
 
 @bp.get("/api/practice/questions")
 @login_required
 def practice_questions():
-    """The questions to practise: only those due now, or (all=1) everything in the list. Most overdue first."""
-    uid, now = session["uid"], int(time.time())
-    limit = max(1, min(50, request.args.get("limit", 20, type=int)))
-    if request.args.get("topic"):  # one topic: its questions, the ones you miss most first
-        rows = accounts.db().execute(
-            "SELECT x.data FROM questions x LEFT JOIN (SELECT question_id, SUM(status != 'c') bad FROM answers GROUP BY question_id) b "
-            "ON b.question_id = x.id WHERE x.user_id=? AND x.topic=? AND x.subject IS ? ORDER BY COALESCE(b.bad, 0) DESC, x.id DESC LIMIT ?",
-            (uid, request.args["topic"], request.args.get("subject"), limit)).fetchall()
-        return jsonify(questions=[json.loads(r["data"]) for r in rows])
-    sql, args = "SELECT x.data FROM review r JOIN questions x ON x.id = r.question_id WHERE r.user_id=?", [uid]
-    if request.args.get("all") != "1":
-        sql, args = sql + " AND r.due<=?", args + [now]
-    rows = accounts.db().execute(sql + " ORDER BY r.due LIMIT ?", args + [limit]).fetchall()
+    """Questions to practise. Optional filters: paper=<file name>  |  topic=<topic>&subject=<subject>  |  all=1 (the whole list, not only what is due)."""
+    uid, now, a = session["uid"], int(time.time()), request.args
+    limit, paper = max(1, min(50, a.get("limit", 20, type=int))), a.get("paper")
+    if a.get("topic"):  # one topic: its questions, the ones you miss most first
+        sql = ("SELECT x.data FROM questions x LEFT JOIN (SELECT question_id, SUM(status != 'c') bad FROM answers GROUP BY question_id) b "
+               "ON b.question_id = x.id WHERE x.user_id=? AND x.topic=? AND x.subject IS ?")
+        args = [uid, a["topic"], a.get("subject")]
+        order = " ORDER BY COALESCE(b.bad, 0) DESC, x.id DESC LIMIT ?"
+    else:  # the practice list: due now (or everything with all=1), most overdue first
+        sql, args, order = "SELECT x.data FROM review r JOIN questions x ON x.id = r.question_id WHERE r.user_id=?", [uid], " ORDER BY r.due LIMIT ?"
+        if a.get("all") != "1":
+            sql, args = sql + " AND r.due<=?", args + [now]
+    if paper:
+        sql, args = sql + f" AND {PAPER}=?", args + [paper]
+    rows = accounts.db().execute(sql + order, args + [limit]).fetchall()
     return jsonify(questions=[json.loads(r["data"]) for r in rows])
 
 
 @bp.get("/api/topics/stats")
 @login_required
 def topic_stats():
-    """Right / wrong / skipped per topic over all saved tests. Weakest first."""
-    rows = accounts.db().execute(
-        "SELECT x.subject, x.topic, COUNT(*) seen, SUM(a.status='c') correct, SUM(a.status='w') wrong, SUM(a.status='s') skipped "
-        "FROM answers a JOIN questions x ON x.id = a.question_id WHERE x.user_id=? AND x.topic IS NOT NULL GROUP BY x.subject, x.topic",
-        (session["uid"],)).fetchall()
-    out = [dict(r, accuracy=round(100 * r["correct"] / r["seen"])) for r in rows]
+    """Right / wrong / skipped per topic over all saved tests (optionally one paper: paper=<file name>). Weakest first."""
+    uid, paper, db = session["uid"], request.args.get("paper"), accounts.db()
+    sql = ("SELECT x.subject, x.topic, COUNT(*) seen, SUM(a.status='c') correct, SUM(a.status='w') wrong, SUM(a.status='s') skipped "
+           "FROM answers a JOIN questions x ON x.id = a.question_id WHERE x.user_id=? AND x.topic IS NOT NULL")
+    args = [uid]
+    if paper:
+        sql, args = sql + f" AND {PAPER}=?", args + [paper]
+    out = [dict(r, accuracy=round(100 * r["correct"] / r["seen"])) for r in db.execute(sql + " GROUP BY x.subject, x.topic", args)]
     out.sort(key=lambda r: (r["accuracy"], -r["seen"]))
-    return jsonify(topics=out)
+    papers = [r[0] for r in db.execute(f"SELECT DISTINCT {PAPER} FROM questions x WHERE x.user_id=? ORDER BY 1", (uid,))]
+    return jsonify(topics=out, papers=papers)

@@ -43,12 +43,23 @@ function qbody(q) {
     return h("p", { class: "qp" }, b.x);
   }));
 }
+const focusKey = el => el ? [el.tagName, el.getAttribute("aria-label") || el.id || (el.textContent || "").trim().slice(0, 60)].join("|") : "";
 function show(step, ...nodes) {
+  const key = app.contains(document.activeElement) ? focusKey(document.activeElement) : null;  // remember what had focus
   document.getElementById("steps").replaceChildren(...(step >= 0 && step < STEPS.length
     ? [h("span", { class: "on" }, `Step ${step + 1} of ${STEPS.length} · ${STEPS[step]}`)] : []));
   app.replaceChildren(...nodes);
-  if (show.last !== step) window.scrollTo(0, 0);
+  const changed = show.last !== step, first = show.last === undefined;
+  if (changed) window.scrollTo(0, 0);
   show.last = step;
+  document.title = (step >= 0 && step < STEPS.length ? STEPS[step] : "My progress") + " · Mock Test Maker";
+  if (changed && !first) {  // a new screen: move focus to its heading so keyboard and screen-reader users start there
+    const hd = app.querySelector("h2");
+    if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); }
+  } else if (key) {  // same screen redrawn (next question, picking an option): put focus back on the same control
+    const same = [...app.querySelectorAll("button,input,select,textarea,summary")].find(e => focusKey(e) === key);
+    if (same) same.focus({ preventScroll: true });
+  }
 }
 
 class ApiError extends Error { constructor(m, status) { super(m); this.status = status; } }
@@ -82,4 +93,3 @@ async function runExtract(fd, onProgress) {
     if (onProgress && j.progress) onProgress(j.progress);
   }
 }
-
