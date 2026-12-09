@@ -15,7 +15,7 @@ function viewUpload(error = "") {
     if (s.limits) { Object.assign(LIM, s.limits); showLim(); }
     cap.textContent = `OCR for scanned PDFs: ${s.ocr ? "ready" : "not installed"}. AI parsing: ${s.ai ? "on" : "off (no GEMINI_API_KEY)"}. App version ${s.version || "old"}.`;
   }).catch(() => {});
-  if (error) status.append(h("div", { class: "msg err" }, error));
+  if (error) status.append(h("div", { class: "msg err", role: "alert" }, error));
   const labels = { waiting: "waiting", running: "reading", done: "done", failed: "failed" };
   async function send(list) {
     const files = Array.from(list || []);
@@ -57,4 +57,3 @@ function viewUpload(error = "") {
   drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); send(e.dataTransfer.files); });
   show(0, h("div", { class: "card" }, h("h2", {}, "Upload your question PDFs"), h("p", { class: "mute" }, "We'll find the questions, options and answers for you to check."), practiceBanner(), drop, input, status, cap));
 }
-

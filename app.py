@@ -31,7 +31,6 @@ if envfile.exists():  # must be read BEFORE llm / runner are imported: they read
 import accounts  # noqa: E402
 import llm  # noqa: E402
 import results  # noqa: E402
-import topics  # noqa: E402
 import runner  # noqa: E402
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO").upper(),
@@ -118,11 +117,6 @@ def login_page():
 @app.get("/signup")
 def signup_page():
     return _page("signup.html")
-
-
-@app.get("/api/topics")
-def topic_list():
-    return jsonify(subjects=topics.groups())
 
 
 @app.get("/api/status")

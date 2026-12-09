@@ -30,7 +30,7 @@ function tickTimer() { const el = document.getElementById("timer"); if (el) el.t
 function paint() {
   document.getElementById("cinfo").textContent = `Question ${T.i + 1} of ${T.n} · ${nAns()} answered`;
   document.getElementById("fill").style.width = (nAns() / T.n * 100) + "%";
-  document.querySelectorAll(".pal button").forEach((b, k) => b.classList.toggle("ans", isAns(T.picked[k])));
+  document.querySelectorAll(".pal button").forEach((b, k) => { const a = isAns(T.picked[k]); b.classList.toggle("ans", a); b.setAttribute("aria-label", `Go to question ${k + 1}` + (a ? ", answered" : "")); });
 }
 function go(k) { T.i = k; viewQuestion(); window.scrollTo(0, 0); }
 function viewQuestion() {
@@ -50,7 +50,7 @@ function viewQuestion() {
           viewQuestion(); } }, h("b", {}, L), q.snap ? null : h("span", {}, txt));
       }));
   }
-  const pal = h("div", { class: "pal" }, T.qs.map((_, k) => h("button", { class: k === T.i ? "cur" : "", "aria-label": `Go to question ${k + 1}`, onclick: () => go(k) }, k + 1)));
+  const pal = h("div", { class: "pal" }, T.qs.map((_, k) => h("button", { class: k === T.i ? "cur" : "", "aria-current": k === T.i ? "true" : null, "aria-label": `Go to question ${k + 1}`, onclick: () => go(k) }, k + 1)));
   show(2, h("div", { class: "card" },
     h("div", { class: "qhead" }, h("span", { class: "mute", id: "cinfo" }), T.minutes ? h("span", { class: "timer", id: "timer" }, fmt(Math.max(T.left, 0))) : null),
     h("div", { class: "bar" }, h("i", { id: "fill" })),
