@@ -1,0 +1,178 @@
+{# Inline SVG pictures. Colours come from the CSS variables, so they follow light / dark mode. Use: {% import "_art.html" as art %} {{ art.hero() }} #}
+
+{% macro pdf_page() %}
+<g><rect x="0" y="0" width="170" height="240" rx="8" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="14" y="30" font-weight="700">Q.1</text><rect x="48" y="20" width="100" height="8" rx="4" fill="var(--line)"/><rect x="48" y="34" width="70" height="8" rx="4" fill="var(--line)"/>
+<text x="20" y="64" class="mu">(A)</text><rect x="52" y="56" width="80" height="7" rx="3.5" fill="var(--line)"/>
+<text x="20" y="84" class="mu">(B)</text><rect x="52" y="76" width="60" height="7" rx="3.5" fill="var(--line)"/>
+<text x="20" y="104" class="mu">(C)</text><rect x="52" y="96" width="90" height="7" rx="3.5" fill="var(--line)"/>
+<text x="20" y="124" class="mu">(D)</text><rect x="52" y="116" width="50" height="7" rx="3.5" fill="var(--line)"/>
+<text x="14" y="158" font-weight="700">Q.2</text><rect x="48" y="148" width="100" height="8" rx="4" fill="var(--line)"/><rect x="48" y="162" width="80" height="8" rx="4" fill="var(--line)"/>
+<text x="20" y="192" class="mu">(A)</text><rect x="52" y="184" width="70" height="7" rx="3.5" fill="var(--line)"/>
+<text x="20" y="212" class="mu">(B)</text><rect x="52" y="204" width="85" height="7" rx="3.5" fill="var(--line)"/></g>
+{% endmacro %}
+
+{% macro hero() %}
+<svg class="art" viewBox="0 0 540 340" role="img" aria-label="A PDF page with numbered questions becomes a test question and a score">
+<g class="d1"><g transform="translate(14,34)">{{ pdf_page() }}</g></g>
+<path d="M196 150h44" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/><path d="M230 140l12 10-12 10" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="d2"><g transform="translate(256,18)"><rect width="270" height="212" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="16" y="28" class="mu">Question 12 of 40</text><rect x="196" y="12" width="58" height="22" rx="11" fill="var(--tint)"/><text x="209" y="28" font-weight="600">17:42</text>
+<text x="16" y="56" font-weight="600">What is the efficiency of this engine?</text>
+<rect x="16" y="70" width="238" height="30" rx="7" fill="none" stroke="var(--line)"/><text x="28" y="90">A.  15%</text>
+<rect x="16" y="106" width="238" height="30" rx="7" fill="var(--tint)" stroke="var(--accent)" stroke-width="2"/><rect x="16" y="106" width="4" height="30" fill="var(--accent)"/><text x="28" y="126" font-weight="700">B.  25%</text>
+<rect x="16" y="142" width="238" height="30" rx="7" fill="none" stroke="var(--line)"/><text x="28" y="162">C.  33%</text>
+<rect x="16" y="186" width="238" height="8" rx="4" fill="var(--line)"/><rect x="16" y="186" width="150" height="8" rx="4" fill="var(--accent)"/></g></g>
+<g class="d3"><g transform="translate(300,246)"><rect width="226" height="84" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+<text x="16" y="38" font-weight="700" style="font-size:28px">32 / 40</text><text x="16" y="62" class="mu">80% · 3 to revise</text>
+<rect x="150" y="48" width="14" height="22" rx="3" fill="var(--ok)"/><rect x="170" y="34" width="14" height="36" rx="3" fill="var(--ok)"/><rect x="190" y="52" width="14" height="18" rx="3" fill="var(--bad)"/></g></g>
+</svg>
+{% endmacro %}
+
+{% macro flow() %}
+<svg class="art" viewBox="0 0 900 170" role="img" aria-label="Four steps: upload, check, take the test, review and practise">
+<path d="M130 62H270M350 62H490M570 62H710" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/>
+{% for x, t, s in [(90, 'Upload', 'PDFs, up to 10'), (310, 'Check', 'Fix any mistakes'), (530, 'Take the test', 'Timer and marking'), (750, 'Review', 'Practise mistakes')] %}
+<circle cx="{{ x }}" cy="62" r="40" fill="{{ 'var(--accent)' if loop.first else 'var(--card)' }}" stroke="var(--accent)" stroke-width="3"/>
+<text x="{{ x }}" y="70" text-anchor="middle" font-weight="700" style="font-size:22px" class="{{ 'w' if loop.first else '' }}">{{ loop.index }}</text>
+<text x="{{ x }}" y="132" text-anchor="middle" font-weight="700" style="font-size:15px">{{ t }}</text>
+<text x="{{ x }}" y="152" text-anchor="middle" class="mu">{{ s }}</text>
+{% endfor %}</svg>
+{% endmacro %}
+
+{% macro topics() %}
+<svg class="art" viewBox="0 0 440 240" role="img" aria-label="Example chart: accuracy per topic, weakest first">
+<text x="0" y="18" font-weight="700">Your accuracy by topic (example)</text>
+{% for name, pct, col, y in [('Kinematics', 42, 'var(--bad)', 40), ('Probability', 55, 'var(--bad)', 80), ('Integration', 74, 'var(--warn)', 120), ('Operating Systems', 88, 'var(--ok)', 160), ('Chemical Bonding', 95, 'var(--ok)', 200)] %}
+<text x="0" y="{{ y + 14 }}">{{ name }}</text>
+<rect x="150" y="{{ y }}" width="220" height="14" rx="7" fill="var(--line)"/><rect x="150" y="{{ y }}" width="{{ pct * 2.2 }}" height="14" rx="7" fill="{{ col }}"/>
+<text x="378" y="{{ y + 13 }}" font-weight="600">{{ pct }}%</text>
+{% endfor %}</svg>
+{% endmacro %}
+
+{% macro spaced() %}
+<svg class="art" viewBox="0 0 480 262" role="img" aria-label="A missed question returns after 1, 3, 7 and 14 days, then leaves the list">
+<text x="0" y="18" font-weight="700">When a missed question comes back</text>
+<path d="M30 150H450" stroke="var(--line)" stroke-width="3"/>
+{% for x, lab, sub, h in [(34, 'Missed', 'today', 30), (110, '1 day', 'box 1', 52), (190, '3 days', 'box 2', 74), (300, '7 days', 'box 3', 96), (440, '14 days', 'box 4', 118)] %}
+<line x1="{{ x }}" y1="{{ 150 - h }}" x2="{{ x }}" y2="150" stroke="var(--accent)" stroke-width="2" opacity=".35"/>
+<circle cx="{{ x }}" cy="{{ 150 - h }}" r="9" fill="{{ 'var(--bad)' if loop.first else 'var(--accent)' }}"/>
+<text x="{{ x }}" y="174" text-anchor="middle" font-weight="600">{{ lab }}</text>
+<text x="{{ x }}" y="192" text-anchor="middle" class="mu">{{ sub }}</text>
+{% endfor %}
+<text x="0" y="226" class="mu">Right each time: it moves on.</text><text x="0" y="244" class="mu">Wrong: back to 1 day.</text>
+<text x="0" y="262" font-weight="600" style="fill:var(--ok)">Right after 14 days: learned.</text>
+</svg>
+{% endmacro %}
+
+{% macro pdf_example() %}
+<svg class="art" viewBox="0 0 170 240" role="img" aria-label="A PDF page with questions marked Q.1 and Q.2 and options marked (A) to (D)" style="max-width:200px">{{ pdf_page() }}</svg>
+{% endmacro %}
+
+{# ---------- the hero background: yellow cartoon people and monsters crossing a zebra crossing. Only eyes, mouths, hair and a few details are drawn (black and the site blue). ---------- #}
+{% macro scene() %}
+<svg class="scene" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<rect x="0" y="126" width="1200" height="94" fill="#2f3a45"/>
+<rect x="0" y="116" width="1200" height="10" fill="#c9d3dc"/>
+{% for i in range(9) %}{% set x = 380 + i * 52 %}<polygon points="{{ x }},138 {{ x + 30 }},138 {{ x + 22 }},214 {{ x - 8 }},214" fill="#fff" opacity=".92"/>{% endfor %}
+
+{# 1. student with a backpack #}
+<g transform="translate(0,190)"><g class="walker" style="--dur:34s;--delay:-6s;--x0:140px"><g class="bob">
+ <rect x="-26" y="-64" width="12" height="28" rx="5" fill="#1b5e8c"/>
+ <g class="legA"><rect x="-10" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="-4" cy="-1" rx="8" ry="4" fill="#1b5e8c"/></g>
+ <g class="legB"><rect x="2" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="8" cy="-1" rx="8" ry="4" fill="#1b5e8c"/></g>
+ <rect x="-16" y="-68" width="32" height="38" rx="13" fill="#FFD21F"/>
+ <rect class="armA" x="-3" y="-64" width="7" height="26" rx="3.5" fill="#FFD21F"/>
+ <circle cx="0" cy="-82" r="16" fill="#FFD21F"/>
+ <path d="M-16 -84a16 16 0 0 1 32 0q-16-9-32 0z" fill="#15181d"/>
+ <circle class="eye" cx="-6" cy="-80" r="2.6" fill="#15181d"/><circle class="eye" cx="7" cy="-80" r="2.6" fill="#15181d"/>
+ <path d="M-5 -72q5 5 10 0" stroke="#15181d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g></g>
+
+{# 2. one-eyed monster with horns #}
+<g transform="translate(0,198)"><g class="walker" style="--dur:41s;--delay:-17s;--x0:430px"><g class="bob">
+ <g class="legA"><rect x="-16" y="-12" width="11" height="10" rx="4" fill="#FFD21F"/><ellipse cx="-10" cy="-1" rx="9" ry="4" fill="#1b5e8c"/></g>
+ <g class="legB"><rect x="5" y="-12" width="11" height="10" rx="4" fill="#FFD21F"/><ellipse cx="11" cy="-1" rx="9" ry="4" fill="#1b5e8c"/></g>
+ <ellipse cx="0" cy="-38" rx="31" ry="34" fill="#FFD21F"/>
+ <circle cx="-33" cy="-32" r="7" fill="#FFD21F"/><circle cx="33" cy="-32" r="7" fill="#FFD21F"/>
+ <polygon points="-23,-62 -15,-84 -8,-66" fill="#15181d"/><polygon points="23,-62 15,-84 8,-66" fill="#15181d"/>
+ <circle cx="0" cy="-46" r="12" fill="#1b5e8c"/><circle class="eye" cx="0" cy="-46" r="5.5" fill="#15181d"/>
+ <path d="M-17 -24q17 18 34 0z" fill="#15181d"/><ellipse cx="0" cy="-19" rx="6" ry="3" fill="#1b5e8c"/>
+</g></g></g>
+
+{# 3. kid with a blue cap #}
+<g transform="translate(0,186)"><g class="walker" style="--dur:30s;--delay:-24s;--x0:760px"><g class="bob" transform="scale(.64)">
+ <g class="legA"><rect x="-10" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="-4" cy="-1" rx="8" ry="4" fill="#15181d"/></g>
+ <g class="legB"><rect x="2" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="8" cy="-1" rx="8" ry="4" fill="#15181d"/></g>
+ <rect x="-16" y="-68" width="32" height="38" rx="13" fill="#FFD21F"/><rect x="-16" y="-52" width="32" height="7" fill="#1b5e8c"/>
+ <rect class="armA" x="-3" y="-64" width="7" height="26" rx="3.5" fill="#FFD21F"/>
+ <circle cx="0" cy="-82" r="16" fill="#FFD21F"/>
+ <path d="M-16 -84a16 16 0 0 1 32 0z" fill="#1b5e8c"/><rect x="2" y="-88" width="20" height="5" rx="2.5" fill="#1b5e8c"/>
+ <circle class="eye" cx="-6" cy="-79" r="2.8" fill="#15181d"/><circle class="eye" cx="7" cy="-79" r="2.8" fill="#15181d"/>
+ <path d="M-5 -71q5 5 10 0" stroke="#15181d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</g></g></g>
+
+{# 4. tall reader with glasses and a book #}
+<g transform="translate(0,194)"><g class="walker" style="--dur:46s;--delay:-31s;--x0:1000px"><g class="bob" transform="scale(1.1)">
+ <g class="legA"><rect x="-10" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="-4" cy="-1" rx="8" ry="4" fill="#15181d"/></g>
+ <g class="legB"><rect x="2" y="-34" width="8" height="30" rx="4" fill="#FFD21F"/><ellipse cx="8" cy="-1" rx="8" ry="4" fill="#15181d"/></g>
+ <rect x="-16" y="-68" width="32" height="38" rx="13" fill="#FFD21F"/>
+ <circle cx="0" cy="-82" r="16" fill="#FFD21F"/>
+ <path d="M-14 -90q14-12 28 0q-14-4-28 0z" fill="#15181d"/>
+ <circle cx="-6" cy="-80" r="6.2" fill="none" stroke="#15181d" stroke-width="1.8"/><circle cx="7" cy="-80" r="6.2" fill="none" stroke="#15181d" stroke-width="1.8"/><path d="M0 -80h1" stroke="#15181d" stroke-width="1.8"/>
+ <circle class="eye" cx="-6" cy="-80" r="2.2" fill="#15181d"/><circle class="eye" cx="7" cy="-80" r="2.2" fill="#15181d"/>
+ <path d="M-4 -71q4 4 8 0" stroke="#15181d" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <rect x="6" y="-62" width="20" height="24" rx="2.5" fill="#1b5e8c"/><path d="M16 -62v24" stroke="#15181d" stroke-width="1.6"/>
+ <rect class="armA" x="-3" y="-64" width="7" height="22" rx="3.5" fill="#FFD21F"/>
+</g></g></g>
+
+{# 5. small three-eyed monster with an antenna #}
+<g transform="translate(0,200)"><g class="walker" style="--dur:37s;--delay:-11s;--x0:1100px"><g class="bob">
+ <g class="legA"><rect x="-11" y="-10" width="8" height="9" rx="3" fill="#FFD21F"/><ellipse cx="-7" cy="-1" rx="7" ry="3.5" fill="#1b5e8c"/></g>
+ <g class="legB"><rect x="3" y="-10" width="8" height="9" rx="3" fill="#FFD21F"/><ellipse cx="7" cy="-1" rx="7" ry="3.5" fill="#1b5e8c"/></g>
+ <ellipse cx="0" cy="-26" rx="23" ry="21" fill="#FFD21F"/>
+ <path d="M0 -46q3-12 11-16" stroke="#15181d" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="11" cy="-63" r="4.2" fill="#1b5e8c"/>
+ <circle class="eye" cx="-10" cy="-30" r="3.2" fill="#15181d"/><circle class="eye" cx="0" cy="-35" r="3.2" fill="#15181d"/><circle class="eye" cx="10" cy="-30" r="3.2" fill="#15181d"/>
+ <path d="M-10 -17l4 5l4 -5l4 5l4 -5l4 5" stroke="#15181d" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</g></g></g>
+</svg>
+{% endmacro %}
+
+{# ---------- blog pictures: one drawing per exam, with a yellow character peeking in. Replace by a photo with the "img" field in pages.py. ---------- #}
+{% macro cover(kind) %}
+{% set bg = {'gate':'#dce9f7','jee':'#fde6cf','neet':'#dff2e5','net':'#eee2f6','ssc':'#fdf0c6','upsc':'#e3e9f1','rrb':'#fadcdb','guide':'#e2edf7'}[kind] %}
+<svg class="cover" viewBox="0 0 640 320" role="img" aria-label="Illustration for {{ kind|upper if kind != 'guide' else 'the guide' }}">
+<rect width="640" height="320" fill="{{ bg }}"/>
+<circle cx="560" cy="40" r="90" fill="#fff" opacity=".45"/><circle cx="60" cy="300" r="110" fill="#fff" opacity=".35"/>
+<g transform="translate(230,150)" stroke-linecap="round" stroke-linejoin="round">
+{% if kind == 'gate' %}
+ {% for r in range(0,360,45) %}<rect x="-9" y="-80" width="18" height="26" rx="4" transform="rotate({{ r }})" fill="#1b3a52"/>{% endfor %}
+ <circle r="56" fill="#1b3a52"/><circle r="38" fill="{{ bg }}"/><circle r="16" fill="#1b5e8c"/>
+{% elif kind == 'jee' %}
+ {% for r in (0,60,120) %}<ellipse rx="96" ry="34" transform="rotate({{ r }})" fill="none" stroke="#1b3a52" stroke-width="7"/>{% endfor %}
+ <circle r="17" fill="#1b5e8c"/><circle cx="96" cy="0" r="8" fill="#1b3a52"/><circle cx="-48" cy="83" r="8" fill="#1b3a52"/><circle cx="-48" cy="-83" r="8" fill="#1b3a52"/>
+{% elif kind == 'neet' %}
+ <rect x="-26" y="-84" width="52" height="124" rx="12" fill="#1b5e8c"/><rect x="-62" y="-48" width="124" height="52" rx="12" fill="#1b5e8c"/>
+ <path d="M-110 84h58l16-34 28 66 16-32h74" fill="none" stroke="#1b3a52" stroke-width="8"/>
+{% elif kind == 'net' %}
+ <path d="M-100 -56q50-18 100 6v108q-50-24-100-6z" fill="#fff" stroke="#1b3a52" stroke-width="7"/><path d="M100 -56q-50-18-100 6v108q50-24 100-6z" fill="#fff" stroke="#1b3a52" stroke-width="7"/>
+ <path d="M-76 -26q30-8 58 4M-76 0q30-8 58 4M-76 26q30-8 58 4" fill="none" stroke="#1b5e8c" stroke-width="5"/><path d="M76 -26q-30-8-58 4M76 0q-30-8-58 4M76 26q-30-8-58 4" fill="none" stroke="#1b5e8c" stroke-width="5"/>
+{% elif kind == 'ssc' %}
+ <circle r="84" fill="#fff" stroke="#1b3a52" stroke-width="8"/>
+ {% for r in range(0,360,30) %}<path d="M0 -70v10" stroke="#1b3a52" stroke-width="5" transform="rotate({{ r }})"/>{% endfor %}
+ <path d="M0 0v-52M0 0l38 20" stroke="#1b3a52" stroke-width="8" fill="none"/><circle r="9" fill="#1b5e8c"/>
+{% elif kind == 'upsc' %}
+ <path d="M-104 -22L0 -88l104 66z" fill="#1b3a52"/><rect x="-96" y="-12" width="192" height="12" fill="#fff" stroke="#1b3a52" stroke-width="5"/>
+ {% for x in (-72,-26,20,66) %}<rect x="{{ x }}" y="2" width="22" height="70" fill="#fff" stroke="#1b3a52" stroke-width="5"/>{% endfor %}
+ <rect x="-110" y="72" width="220" height="16" rx="3" fill="#1b5e8c"/>
+{% elif kind == 'rrb' %}
+ <rect x="-100" y="-70" width="200" height="118" rx="30" fill="#1b5e8c"/><rect x="-76" y="-48" width="64" height="48" rx="8" fill="#fff"/><rect x="12" y="-48" width="64" height="48" rx="8" fill="#fff"/>
+ <circle cx="-56" cy="26" r="9" fill="#FFD21F"/><circle cx="56" cy="26" r="9" fill="#FFD21F"/><path d="M-120 72h240M-90 72l-10 20M-30 72l-8 20M30 72l8 20M90 72l10 20" stroke="#1b3a52" stroke-width="6" fill="none"/>
+{% else %}
+ <rect x="-66" y="-86" width="132" height="172" rx="12" fill="#fff" stroke="#1b3a52" stroke-width="7"/><path d="M-40 -48h80M-40 -22h80M-40 4h50" stroke="#1b3a52" stroke-width="7" fill="none"/>
+ <circle cx="34" cy="46" r="22" fill="#1b5e8c"/><path d="M24 46l8 8 14-16" stroke="#fff" stroke-width="6" fill="none"/>
+{% endif %}
+</g>
+<g transform="translate(548,318)"><circle r="58" fill="#FFD21F"/><circle class="eye" cx="-17" cy="-24" r="5" fill="#15181d"/><circle class="eye" cx="17" cy="-24" r="5" fill="#15181d"/><path d="M-15 -8q15 14 30 0" stroke="#15181d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-58 -10a58 58 0 0 1 116 0q-58-18-116 0z" fill="#1b5e8c" opacity="0"/></g>
+</svg>
+{% endmacro %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy · Mock Test Maker{% endblock %}
+{% block desc %}What Mock Test Maker collects, why, who it is shared with, how long it is kept, and how you can access or delete your data.{% endblock %}
+{% block content %}
+{# DRAFT: read every section against how you really run the service, fill in the contact email (CONTACT_EMAIL in .env) and have a lawyer check it before you rely on it. #}
+<section class="page-head"><div class="wrap"><h1>Privacy Policy</h1><p>Last updated {{ updated }}. This page explains what we collect and why, in plain language.</p></div></section>
+<section class="sec"><div class="wrap"><div class="prose">
+  <h2>The short version</h2>
+  <ul>
+    <li>To make an account we need your name, email address and a password. Your password is stored only as a one-way hash.</li>
+    <li>If you are logged in, we save your test results and the questions from your tests, so we can show your progress and your practice list.</li>
+    <li>Your PDF is used to build your test. The uploaded file is deleted from our server when it has been read. We may also use uploaded PDFs to keep the application safe and to improve how well it reads PDFs in the future (see below).</li>
+    <li>We do not sell your data and we do not show ads.</li>
+  </ul>
+
+  <h2>What we collect</h2>
+  <table>
+    <tr><th>Data</th><th>Why</th></tr>
+    <tr><td>Name, email address, password hash, date you joined</td><td>To create your account, log you in and show your name in the app</td></tr>
+    <tr><td>Test results: score, time, and your answer to each question</td><td>To show your history, practice list and topic statistics. Only for logged-in users.</td></tr>
+    <tr><td>Questions from your tests: text, options, answers, topic, and any pictures cut from your PDF</td><td>So your practice list can show a question again later</td></tr>
+    <tr><td>Your PDF files</td><td>To read the questions and build your test; to keep the application secure; to improve our PDF reading (see below)</td></tr>
+    <tr><td>Page views and button events (for example “PDF uploaded” and “test started”), browser and device information</td><td>To understand how the site is used and to fix problems. This does not include the content of your PDFs.</td></tr>
+  </table>
+  <p>We do not ask for your phone number, address or payment details.</p>
+
+  <h2>How we use your PDFs</h2>
+  <p>When you upload a PDF, it is saved briefly on our server so it can be read, and the file is deleted when processing ends. The questions that were read are shown to you and, if you are logged in and finish a test, saved to your account as described above.</p>
+  <p>We may use uploaded PDFs, and the questions read from them, for two purposes only: protecting the application (for example finding files that break it or are used to abuse it) and improving it, so that future papers are read more accurately. We use them to improve our own reading and topic matching. We do not sell them, publish them, or use them to identify you.</p>
+  <p>Please do not upload PDFs that contain other people’s personal information.</p>
+
+  <h2>Who else handles your data</h2>
+  <ul>
+    <li><b>Google Analytics</b> receives page views and events from your browser, and may set cookies.</li>
+    <li><b>Google Gemini</b> is used only when AI help is switched on. If our normal reader cannot read a PDF, or you press the button to suggest missing answers, the text or page images of that PDF, or the questions, are sent to Google to be processed.</li>
+    <li>Our hosting provider stores the data on its servers on our behalf.</li>
+  </ul>
+  <p>We share data with others only where the law requires it, or to run the service as described here.</p>
+
+  <h2>Cookies and storage in your browser</h2>
+  <table>
+    <tr><th>Item</th><th>What it does</th></tr>
+    <tr><td>Session cookie</td><td>Keeps you logged in for up to 60 days. It is needed for the service to work.</td></tr>
+    <tr><td>Theme setting (local storage)</td><td>Remembers light or dark mode</td></tr>
+    <tr><td>Guest flag (session storage)</td><td>Remembers that you chose to continue as a guest, until you close the tab</td></tr>
+    <tr><td>Google Analytics cookies</td><td>Count visits and events. You can block them in your browser settings.</td></tr>
+  </table>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Account data and saved results are kept until you ask us to delete your account. You can delete a saved test yourself from the Tests tab.</li>
+    <li>Uploaded PDF files are deleted when processing ends.</li>
+    <li>Analytics data is kept according to the retention setting of our analytics account.</li>
+  </ul>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to show you the data we hold about you, correct it, delete it, or stop using it. You can also withdraw any permission you gave. These rights come from laws such as the EU GDPR and India’s Digital Personal Data Protection Act, 2023, and we offer them to everyone. Write to us at {% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}[add your contact email]{% endif %} and we will reply within 30 days. If you are not happy with our reply, you can complain to the data protection authority in your country.</p>
+
+  <h2>Security</h2>
+  <p>Passwords are stored as salted hashes, so we cannot read them. The login cookie is not readable by page scripts. Repeated wrong passwords are blocked for a while. No system is perfectly secure, so use a password you do not use elsewhere.</p>
+
+  <h2>Children</h2>
+  <p>If you are under 18, please use Mock Test Maker with the permission of a parent or guardian.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we change this policy in a way that matters, we will update the date at the top and, for big changes, tell logged-in users by email.</p>
+
+  <h2>Contact</h2>
+  <p>{% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}[add your contact email]{% endif %}</p>
+</div></div></section>
+{% endblock %}

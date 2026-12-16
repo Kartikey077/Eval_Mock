@@ -1,0 +1,23 @@
+{% extends "blog/_post.html" %}
+{% import "_art.html" as art %}
+{% block post %}
+{{ art.flow() }}
+<h2>1. Log in, sign up or continue as a guest</h2>
+<p>Choose <b>Sign up</b> or <b>Log in</b> at the top of the page. The log in page also has <b>Continue as guest</b>. Guests can upload {{ limits.guest }} pages in total per upload; logged-in users can upload {{ limits.user }}. Only logged-in users get saved results and practice.</p>
+<h2>2. Upload your PDF</h2>
+<p>Drop one or more PDFs, or use <b>Choose PDF(s)</b>. You can upload up to {{ limits.files }} files, {{ limits.mb }} MB in total. A progress line shows each file while it is read. Scanned PDFs and AI parsing can take a few minutes.</p>
+<h2>3. Check the questions</h2>
+<p>You see every question that was found. For each one you can:</p>
+<ul><li>edit the text and the options</li><li>change the type: MCQ (one answer), MSQ (several answers) or NAT (a typed number)</li><li>tick the correct answer, or type a value or range for NAT</li><li>remove anything that is not a question</li></ul>
+<p>Questions that need attention are tagged. Read the notes at the top: they say how the PDF was read and what may be wrong.</p>
+<h2>4. Choose test settings</h2>
+<table><tr><th>Setting</th><th>Options</th></tr>
+<tr><td>Number of questions</td><td>Any number up to the number found</td></tr>
+<tr><td>Time limit</td><td>Minutes, or 0 for no timer. Answers are submitted automatically at zero.</td></tr>
+<tr><td>Order</td><td>Shuffled or original</td></tr>
+<tr><td>Negative marking</td><td>None, 1/3 mark or 1/4 mark for a wrong MCQ</td></tr></table>
+<p>Each question is worth 1 mark. MSQ needs every correct option and no wrong ones. NAT accepts any value in the range.</p>
+<h2>5. Take the test and review</h2>
+<p>Use the question palette to jump around and <b>Clear answer</b> to undo. After submitting you see your score and every question with the correct option marked.</p>
+<div class="note">Leaving the page in the middle of a test loses your answers, so the browser asks before you go.</div>
+{% endblock %}

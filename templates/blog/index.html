@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_art.html" as art %}
+{% block title %}Blog: mock test guides for GATE, JEE, NEET, UGC NET, SSC, UPSC and RRB · Mock Test Maker{% endblock %}
+{% block desc %}Exam-by-exam guides to making and using mock tests from PDF question papers: GATE, JEE, NEET, UGC NET, SSC CGL, UPSC Prelims and RRB, plus how-to guides for the app.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Blog</h1><p>How to turn your question paper PDFs into mock tests for each exam, and how to get the most out of the results.</p></div></section>
+<section class="sec"><div class="wrap">
+  {% for cat, heading in [('exam', 'Exam guides'), ('guide', 'How the app works')] %}
+  <div class="blogsec"><h2>{{ heading }}</h2>
+  <div class="cards">{% for p in posts if p.cat == cat %}
+    <a class="card-post" href="/blog/{{ p.slug }}">{% if p.img %}<img src="/static/img/blog/{{ p.img }}" alt="" loading="lazy">{% else %}{{ art.cover(p.kind) }}{% endif %}
+      <div class="body"><span class="tag2">{{ p.exam }}</span><h3>{{ p.title }}</h3><p>{{ p.summary }}</p><span class="rt">{{ p.minutes }} min read</span></div></a>{% endfor %}</div></div>
+  {% endfor %}
+</div></section>
+{% endblock %}

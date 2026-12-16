@@ -1,0 +1,48 @@
+{% extends "blog/_post.html" %}
+{% block post %}
+<p>JEE preparation produces a lot of PDFs: coaching test papers, previous-year questions, chapter tests and memory-based shift papers. They are great material, but they are hard to use as tests. There is no timer, no score, and no way to see which chapters keep costing you marks. This guide shows how to turn those PDFs into timed JEE-style tests and track Physics, Chemistry and Mathematics separately.</p>
+
+<h2>What a JEE paper looks like</h2>
+<p>JEE Main has Physics, Chemistry and Mathematics, with multiple-choice questions and numerical-value questions where you type a number. JEE Advanced adds more varied types, such as questions with more than one correct option. The app has three question types that cover these: MCQ for one correct option, MSQ for one or more correct options, and NAT for a typed number with an accepted range.</p>
+<p>Papers change from year to year, so check the official notification for the current number of questions, duration and marking.</p>
+
+<h2>Papers full of formulas</h2>
+<p>JEE papers are heavy on symbols, fractions, vectors, circuit diagrams and graphs. Text reading can misread these. You have two good options:</p>
+<ul>
+<li><b>Normal reading first.</b> The reader cuts diagrams out of the page and shows them with the question, and it rebuilds tables and numbered statements. For many papers this is enough.</li>
+<li><b>Picture mode</b> for the rest. Press “Cut as pictures” and every question, with its options, is cut out exactly as printed. You tick the correct option under each picture. Nothing can be misread, because nothing is read.</li>
+</ul>
+<p>If the PDF has an answer key at the end, it is matched to the questions automatically in both modes.</p>
+
+<h2>Build a JEE-style test</h2>
+<ol>
+<li>Upload the paper, or several papers together, up to {{ limits.files }} PDFs per upload.</li>
+<li>On the check screen, make sure numerical questions are set to NAT. For an answer such as 12.5, you can also give a range, for example 12.4 to 12.6.</li>
+<li>Choose the settings below.</li>
+<li>Take the test, then read the review.</li>
+</ol>
+<table>
+<tr><th>Setting</th><th>Suggested value</th></tr>
+<tr><td>Number of questions</td><td>As many as the paper has, or 30 for a one-subject sectional</td></tr>
+<tr><td>Time limit</td><td>180 minutes for a full test, or 60 minutes for one subject</td></tr>
+<tr><td>Order</td><td>Original order for a full paper, shuffled for chapter practice</td></tr>
+<tr><td>Negative marking</td><td>1/4 mark, which matches +4 for right and −1 for wrong on MCQs</td></tr>
+</table>
+<p>Two limits to know about. Every question is worth one mark in the app, so the app gives you a percentage rather than your JEE marks. And MSQ questions are all-or-nothing, so the partial marking used in some JEE Advanced questions is not reproduced.</p>
+
+<h2>Find the chapters that cost you marks</h2>
+<p>Each question is matched to a topic. For Physics the list includes Kinematics, Laws of Motion, Rotational Motion, Electrostatics, Current Electricity, Ray Optics and Modern Physics. For Chemistry it has Chemical Bonding, Chemical Kinetics, Electrochemistry, Coordination Compounds and several organic chemistry topics. For Mathematics it has Matrices and Determinants, Integration, Probability, Complex Numbers, Coordinate Geometry and more.</p>
+<p>Open the Topics tab after a few tests. Topics are ordered weakest first, and a topic is marked weak when you have answered it at least three times with under 60% right. This is far more useful than a single total score. A student who scores 65% overall may find that Rotational Motion sits at 30%, and that is exactly where the next week should go.</p>
+
+<h2>Turn mistakes into revision</h2>
+<p>Wrong and skipped questions go into your practice list and return after 1, 3, 7 and 14 days. When you answer one correctly after it comes back, it moves on. When you get it right after the last round, it leaves the list for good. You can also start a practice round for one topic, or for one paper only.</p>
+
+<h2>A simple weekly routine</h2>
+<ul>
+<li>Two full-length timed tests, one on each weekend day.</li>
+<li>One sectional test in your weakest subject in the middle of the week.</li>
+<li>A practice round every day, 15 minutes, from the due list.</li>
+<li>One careful review session per test, with a note of the reason for each mistake: concept, calculation or time.</li>
+</ul>
+<p>The aim is not more tests. It is to find the pattern in your mistakes and remove it.</p>
+{% endblock %}

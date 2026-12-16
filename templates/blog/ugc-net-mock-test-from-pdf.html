@@ -1,0 +1,41 @@
+{% extends "blog/_post.html" %}
+{% block post %}
+<p>UGC NET is different from most competitive exams. There is no negative marking, the questions are all multiple choice, and your score depends on two papers taken back to back: a general Paper 1 and a subject-specific Paper 2. Because there is no penalty for guessing, the way you practise should be different too. This guide shows how to build NET-style tests from your PDFs and use the results to see which parts of both papers need work.</p>
+
+<h2>How the exam is organised</h2>
+<p>Paper 1 tests teaching and research aptitude, comprehension, reasoning, data interpretation, communication, information technology, and higher education and environment topics. Paper 2 covers your chosen subject, such as Commerce, Economics, English, Education, Political Science, Computer Science, Sociology or Life Sciences. The two papers are taken together in one sitting. The exact number of questions and the duration can change, so check the current notification before you plan your timing.</p>
+<p>Many NET questions are not plain questions. You will see statement-based items (“Statement I … Statement II …”), assertion and reason, match-the-list items, and "which of the following is correct" with numbered options. The reader keeps numbered and lettered lists on separate lines, so these remain readable in the test.</p>
+
+<h2>Set up a test with no negative marking</h2>
+<ol>
+<li><b>Upload the PDF.</b> NET question papers and answer keys are usually separate files. Upload both in one go, up to {{ limits.files }} PDFs, or tick the answers yourself on the check screen if the key is in another format.</li>
+<li><b>Check the questions.</b> Answers printed as “Answer: 3” or a key table at the end are matched by question number. If the key uses option numbers, they are converted to option letters.</li>
+<li><b>Choose your settings.</b></li>
+<li><b>Take the test and review it.</b></li>
+</ol>
+<table>
+<tr><th>Setting</th><th>Suggested value</th></tr>
+<tr><td>Number of questions</td><td>As in the paper, or one paper at a time</td></tr>
+<tr><td>Time limit</td><td>A full sitting is around three hours. For one paper, scale the time to the number of questions.</td></tr>
+<tr><td>Order</td><td>Original order for full-length practice</td></tr>
+<tr><td>Negative marking</td><td>None, because UGC NET does not take marks off for wrong answers</td></tr>
+</table>
+<p>Every question is worth one mark in the app, while NET questions carry two marks each. Since all questions carry the same weight, the percentage is the same either way.</p>
+
+<h2>Paper 1: the topics are built in</h2>
+<p>The topic list includes the Paper 1 areas: Teaching Aptitude, Research Aptitude, Higher Education and Communication, and People, Development and Environment, along with Reading Comprehension, Reasoning and Data Interpretation. After each test you see your accuracy in each of them. Paper 1 is the part where a few focused days can raise your score the most, because the topics are limited and the same patterns repeat.</p>
+
+<h2>Paper 2: what to expect</h2>
+<p>The built-in list covers many Paper 2 subjects, including Commerce and Management, Economics, Education and Psychology, Social Sciences, English Literature, Library and Mass Communication, Life Sciences, Earth and Environmental Sciences, Mathematical Sciences and Computer Science. A narrow subject may not be covered in detail. When many questions do not match any topic, the app groups them by their most frequent words and labels the groups “Auto”. You can also set the topic of any question on the check screen.</p>
+
+<h2>Why no negative marking changes how you practise</h2>
+<ul>
+<li><b>Never leave a question blank in a real test.</b> Practise the habit. In the app you can submit with unanswered questions, so train yourself to make an informed guess and move on.</li>
+<li><b>Look at your guesses in the review.</b> If you guessed and got it right, you still did not know it. Add it to your own revision list.</li>
+<li><b>Use time well.</b> Without a penalty, the aim is to give every question your best attempt. Finish Paper 1 quickly, so you have more time for Paper 2.</li>
+</ul>
+
+<h2>Revision for a huge syllabus</h2>
+<p>The NET syllabus is wide, and the questions are often factual: names, dates, definitions, theories and thinkers. This is where spaced revision pays off. Anything you miss or skip returns after 1, 3, 7 and 14 days, and leaves the list when you answer it correctly at the end. Over a few weeks the list holds exactly the facts that you find hard to keep.</p>
+<p>Add a mock test every week, and a practice round every day. If you only have time for one thing, do the practice round.</p>
+{% endblock %}

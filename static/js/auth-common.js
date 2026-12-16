@@ -21,13 +21,13 @@ function wireShowPassword(ids) {
   $("showPw").addEventListener("change", e => ids.forEach(id => $(id).type = e.target.checked ? "text" : "password"));
 }
 function wireGuest() {  // "Continue as guest": remember it for this browser tab and open the app
-  $("guestBtn").addEventListener("click", () => { sessionStorage.setItem("guest", "1"); location.replace("/"); });
+  $("guestBtn").addEventListener("click", () => { sessionStorage.setItem("guest", "1"); location.replace("/app"); });
 }
 // already logged in -> go to the app; otherwise show the real page limits in the text
 async function initAuthPage() {
   try {
     const [s, m] = await Promise.all([fetch("/api/status").then(r => r.json()), fetch("/api/me").then(r => r.json())]);
-    if (m.user) return location.replace("/");
+    if (m.user) return location.replace("/app");
     document.querySelectorAll("[data-limit]").forEach(el => el.textContent = el.dataset.limit === "guest" ? s.guest_pages : s.user_pages);
   } catch {}
 }
@@ -38,7 +38,7 @@ function wireForm(form, url, collect, validate) {
     const v = collect(), err = validate(v);
     if (err) return showError(err);
     showError(""); $("submitBtn").disabled = true;
-    try { await authApi(url, v); sessionStorage.removeItem("guest"); location.replace("/"); }
+    try { await authApi(url, v); sessionStorage.removeItem("guest"); location.replace("/app"); }
     catch (x) { showError(x.message); $("submitBtn").disabled = false; }
   });
 }
