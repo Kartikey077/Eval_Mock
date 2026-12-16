@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-10TDDMBVQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-10TDDMBVQ5');
+</script>
+
+<title>{% block title %}Mock Test Maker: mock test generator from PDF for GATE, JEE, NEET, NET, SSC, UPSC{% endblock %}</title>
+<meta name="description" content="{% block desc %}Free mock test maker and generator: turn any question paper PDF into a timed mock test for GATE, JEE, NEET, UGC NET, SSC, UPSC, RRB and more. Negative marking, scoring and practice from mistakes.{% endblock %}">
+<link rel="canonical" href="{{ site }}{{ request.path }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mock Test Maker">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.desc() }}">
+<meta property="og:url" content="{{ site }}{{ request.path }}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b5e8c'/%3E%3Cpath d='M18 33l9 9 19-21' fill='none' stroke='white' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="/static/js/theme.js"></script>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/site.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/">Mock Test Maker</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  <div class="menu" id="menu">
+    <button class="menu-close" type="button">Close</button>
+    <nav class="links" aria-label="Main">
+      {% for href, label in [('/features', 'Features'), ('/blog', 'Blog'), ('/about', 'About')] %}
+      <a class="l" href="{{ href }}"{% if request.path == href or request.path.startswith(href + '/') %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <nav class="acct" aria-label="Account">
+      <a class="l" href="/login">Log in</a>
+      <a class="btn ghost" href="/signup">Sign up</a>
+    </nav>
+  </div>
+  <div class="scrim" id="scrim"></div>
+</div></header>
+
+<main id="main">{% block content %}{% endblock %}</main>
+
+<footer class="site"><div class="wrap">
+  <div><b>Mock Test Maker</b><span class="mute">Turn question paper PDFs into timed mock tests, then practise what you miss.</span></div>
+  <div><b>Product</b><a href="/features">Features</a><a href="/blog">Blog</a></div>
+  <div><b>Company</b><a href="/about">About</a>
+    {% for label, href in legal %}<a href="{{ href }}">{{ label }}</a>{% endfor %}</div>
+  <div><b>Account</b><a href="/login">Log in</a><a href="/signup">Create account</a></div>
+  <div class="copy">© Mock Test Maker</div>
+</div></footer>
+<script src="/static/js/site.js" defer></script>
+</body>
+</html>

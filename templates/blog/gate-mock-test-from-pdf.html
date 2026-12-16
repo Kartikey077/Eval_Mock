@@ -1,0 +1,45 @@
+{% extends "blog/_post.html" %}
+{% block post %}
+<p>GATE is a test of speed and accuracy. You get 65 questions and three hours, and the only way to get comfortable with that pressure is to sit full papers again and again. Most aspirants already have piles of previous-year papers and coaching tests as PDFs. But a PDF is not a test: nothing is timed, nothing is scored, and nothing remembers what you got wrong. Mock Test Maker turns those PDFs into a real timed test in a few minutes.</p>
+
+<h2>How GATE questions work, and how the app copies them</h2>
+<p>GATE uses three question types, and the app supports all three.</p>
+<ul>
+<li><b>MCQ</b> has four options and one correct answer. In GATE, a wrong MCQ costs you marks.</li>
+<li><b>MSQ</b> (multiple select) can have one or more correct options. You score only if you pick every correct option and nothing else. There is no negative marking.</li>
+<li><b>NAT</b> (numerical answer type) has no options. You type a number, and any value inside the accepted range counts. There is no negative marking either.</li>
+</ul>
+<p>The app follows the same rules. The negative marking you choose is applied to MCQs only, MSQ is all-or-nothing, and NAT accepts a range. So the score you see behaves like the real one.</p>
+
+<h2>Make a GATE mock test in four steps</h2>
+<ol>
+<li><b>Create an account or continue as a guest.</b> Guests can upload {{ limits.guest }} pages. A full GATE paper with a long answer key can need more, so an account ({{ limits.user }} pages) is easier.</li>
+<li><b>Upload the paper.</b> Papers from official portals often have a line such as <code>Question Number : 35</code> before each question, and a key table with the columns question number, session, type, section, key and marks. The reader understands both, so the answers and the question types are filled in for you.</li>
+<li><b>Check the questions.</b> Confirm that each question has the right type. Code, tables and numbered statements keep their layout, and diagrams are cut out of the page and shown with the question.</li>
+<li><b>Choose your settings and start.</b></li>
+</ol>
+
+<h2>Settings that match the real exam</h2>
+<table>
+<tr><th>Setting</th><th>Suggested value</th></tr>
+<tr><td>Number of questions</td><td>65 for a full paper, or 30 for a half test</td></tr>
+<tr><td>Time limit</td><td>180 minutes (about 60 for a half test)</td></tr>
+<tr><td>Question order</td><td>Original order, as in the paper</td></tr>
+<tr><td>Negative marking</td><td>1/3 mark</td></tr>
+</table>
+<p>One honest limit: the app gives every question one mark, while GATE has 1-mark and 2-mark questions. A 2-mark question carries a larger penalty in the real exam. So compare your percentage from test to test, and do not compare the raw number with your GATE score.</p>
+
+<h2>Use the results to choose what to study</h2>
+<p>After each test, open the Topics tab in My progress. Every question is matched to a topic from a built-in list. For Computer Science that includes Operating Systems, Database Management Systems, Theory of Computation, Algorithm Analysis and Design, Digital Logic and Computer Networks. For other branches there are topics such as Control Systems, Signals and Systems, Electric Circuits and Fluid Mechanics, and Linear Algebra and Probability are included for the maths section. A topic is marked weak when you have answered it three or more times and got less than 60% right, and one tap starts a practice round on only that topic.</p>
+<p>Questions you miss or skip are saved and come back after 1, 3, 7 and 14 days. This is useful for GATE, where the same ideas return in new forms every year.</p>
+
+<h2>Tips for GATE aspirants</h2>
+<ul>
+<li><b>Use picture mode for formula-heavy papers.</b> If a paper is full of symbols, press “Cut as pictures” on the check screen. You then tick the correct option under each picture.</li>
+<li><b>Check the NAT answers.</b> If a key gives a range such as 4.9 to 5.1, enter both values so a correct answer is not marked wrong.</li>
+<li><b>Practise at exam time.</b> If your slot is in the afternoon, take your mock tests in the afternoon.</li>
+<li><b>Redo mistakes the next day.</b> The practice list does this for you, so open it before you start something new.</li>
+<li><b>Do not skip the review.</b> Spend as long on the review as on the test. Every wrong answer shows the correct option beside yours.</li>
+</ul>
+<p>Rules and patterns change, so always check the latest official GATE notification for the current paper pattern and marking scheme.</p>
+{% endblock %}

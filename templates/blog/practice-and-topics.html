@@ -1,0 +1,17 @@
+{% extends "blog/_post.html" %}
+{% import "_art.html" as art %}
+{% block post %}
+<h2>Saving results</h2>
+<p>When you are logged in, every finished test is saved with its score, time and each answer. Guest results are not saved. Open <b>My progress</b> from the account menu inside the tool to see your <b>Practice</b>, <b>Topics</b> and <b>Tests</b> tabs.</p>
+<h2>Practice from mistakes</h2>
+{{ art.spaced() }}
+<p>A question you get wrong or skip goes into box 1 and is due in 1 day. When it is due and you answer it right, it moves to the next box: 3, 7, then 14 days. A right answer after the 14-day round means it is learned and it leaves the list. A wrong answer at any point sends it back to box 1.</p>
+<ul><li><b>Practise due</b> starts a round of up to 20 questions that are due now.</li><li><b>All mistakes</b> practises your whole list, due or not.</li><li>You can practise one paper, or all papers mixed.</li></ul>
+<p>Practice rounds are shuffled, have no timer and no negative marking.</p>
+<h2>Weak topics</h2>
+{{ art.topics() }}
+<p>Each question is matched to a subject and topic when the PDF is read, using a built-in list. The <b>Topics</b> tab shows your accuracy per topic, weakest first. A topic is marked weak when you have answered it at least 3 times with under 60% right. <b>Practise</b> next to a topic starts a round from that topic only.</p>
+<div class="note">Papers from exams outside the built-in list are grouped by frequent words and shown as “Auto”. Questions that match nothing are shown as “Other” and are left out of the weak topic list.</div>
+<h2>Deleting results</h2>
+<p>Delete a saved test from the <b>Tests</b> tab. Questions already on your practice list stay there.</p>
+{% endblock %}

@@ -29,6 +29,7 @@ if envfile.exists():  # must be read BEFORE llm / runner are imported: they read
             os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
 
 import accounts  # noqa: E402
+import pages  # noqa: E402
 import llm  # noqa: E402
 import results  # noqa: E402
 import runner  # noqa: E402
@@ -48,6 +49,7 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 accounts.init_app(app)  # login / sign-up (SQLite)
 results.init_app(app)   # saved tests of logged-in users
+pages.init_app(app, guest_pages=GUEST_PAGES, user_pages=MAX_PAGES, files=MAX_FILES, mb=MAX_UPLOAD_MB)  # landing, features, docs, about, robots.txt, sitemap.xml
 if os.getenv("BEHIND_PROXY") == "1":  # set in .env ONLY when nginx is the only way in: use the visitor's real IP
     from werkzeug.middleware.proxy_fix import ProxyFix
     app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
@@ -104,8 +106,8 @@ def _page(name):
     return f"{name} not found. Put it in: " + str(BASE / "static" / name), 404
 
 
-@app.get("/")
-def home():
+@app.get("/app")  # the tool itself (noindex header is added in pages.py)
+def app_page():
     return _page("index.html")
 
 

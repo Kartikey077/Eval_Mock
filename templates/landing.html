@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% import "_art.html" as art %}
+{% block head %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Mock Test Maker","url":"{{ site }}/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","description":"Mock test generator that turns question paper PDFs into timed mock tests for GATE, JEE, NEET, UGC NET, SSC, UPSC, RRB and other exams.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+{# SCREEN 1: hero with the zebra crossing #}
+<section class="hero screen">
+  {{ art.scene() }}
+  <div class="wrap">
+    <div>
+      <h1>Turn any exam PDF into a timed mock test</h1>
+      <p class="lead">A free mock test generator for GATE, JEE, NEET, UGC NET, SSC, UPSC, RRB and more. Upload a question paper, check the questions, and take a real timed test with scoring. What you get wrong comes back for practice.</p>
+      <div class="cta"><a class="btn" href="/signup">Create a free account</a><a class="btn ghost" href="/blog">Read the exam guides</a></div>
+      <p class="fine">Free to start. You can also continue as a guest from the log in page: guests can upload {{ limits.guest }} pages, accounts {{ limits.user }}.</p>
+    </div>
+    <div class="tilt">{{ art.hero() }}</div>
+  </div>
+</section>
+
+{# SCREEN 2: how it works and a live question #}
+<section class="how screen"><div class="wrap split">
+  <div>
+    <h2>From PDF to test in four steps</h2>
+    <p class="intro">Nothing to retype. You only check what was found, then start.</p>
+    <ol class="stepsbig">
+      <li><div><b>Upload</b><span>Up to {{ limits.files }} PDFs at once. Scanned pages are read with OCR.</span></div></li>
+      <li><div><b>Check</b><span>See every question, option and answer. Fix anything that was read wrongly.</span></div></li>
+      <li><div><b>Take the test</b><span>Your time limit, your order, your negative marking.</span></div></li>
+      <li><div><b>Review and practise</b><span>Mistakes return after 1, 3, 7 and 14 days.</span></div></li>
+    </ol>
+  </div>
+  <div class="try" id="try" data-answer="C" data-why="The train covers 150 m in 15 s, so its speed is 10 m/s. Multiply by 18/5 to convert to km/h: 36 km/h.">
+    <div class="meta"><span>Try a question</span><span>MCQ · Time, Speed and Distance</span></div>
+    <p class="q">A train 150 m long passes a pole in 15 seconds. What is its speed?</p>
+    <button class="topt" data-k="A"><b>A.</b><span>24 km/h</span><i></i></button>
+    <button class="topt" data-k="B"><b>B.</b><span>30 km/h</span><i></i></button>
+    <button class="topt" data-k="C"><b>C.</b><span>36 km/h</span><i></i></button>
+    <button class="topt" data-k="D"><b>D.</b><span>54 km/h</span><i></i></button>
+    <div class="tres" role="status" aria-live="polite"></div>
+  </div>
+</div></section>
+
+{# SCREEN 3: dark panel with the charts, exams and the call to action #}
+<section class="deep screen"><div class="wrap">
+  <h2>Know where you lose marks, then fix it</h2>
+  <p class="intro">Every question is sorted into a subject and topic. See your accuracy per topic, and let missed questions come back at the right time.</p>
+  <div class="charts">
+    <div>{{ art.topics() }}<p>A topic is flagged weak under 60% after 3 answers. Practise just that topic in one tap.</p></div>
+    <div>{{ art.spaced() }}<p>Right each time and the question leaves your list. Wrong, and it starts again.</p></div>
+  </div>
+  <ul class="chips" aria-label="Exam guides">
+    {% for p in posts if p.cat == 'exam' %}<li><a class="chip" href="/blog/{{ p.slug }}">{{ p.exam }}</a></li>{% endfor %}
+    <li><a class="chip" href="/blog">And more</a></li>
+  </ul>
+  <div class="cta"><a class="btn" href="/signup">Create a free account</a><a class="btn ghost" href="/login">Log in</a></div>
+</div></section>
+<script src="/static/js/landing.js" defer></script>
+{% endblock %}

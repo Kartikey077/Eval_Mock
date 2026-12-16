@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% import "_art.html" as art %}
+{% block title %}Features · Mock Test Maker{% endblock %}
+{% block desc %}Everything Mock Test Maker does: reads question paper PDFs, handles diagrams and tables, runs timed tests with negative marking, and builds practice from your mistakes.{% endblock %}
+{% block content %}
+<section class="page-head"><div class="wrap"><h1>Features</h1><p>What happens to your PDF, from upload to revision.</p></div></section>
+
+<section class="sec"><div class="wrap split">
+  <div>
+    <h2>Reading your PDF</h2>
+    <div class="cols" style="grid-template-columns:1fr;gap:18px">
+      <div class="fcol"><h3>Several PDFs at once</h3><p>Up to {{ limits.files }} files and {{ limits.mb }} MB per upload. Progress is shown per file, and one bad file does not stop the others.</p></div>
+      <div class="fcol"><h3>Three question types</h3><p>MCQ (one answer), MSQ (several answers) and NAT (a typed number, with optional accepted range).</p></div>
+      <div class="fcol"><h3>Different numbering styles</h3><p>Q.1, Question 1, “Question Number : 1” exports and 1) 2) 3) papers. Options as (A), A., a) or (1).</p></div>
+      <div class="fcol"><h3>Scanned PDFs</h3><p>Pages that are pictures are read with OCR when Tesseract is installed on the server.</p></div>
+    </div>
+  </div>
+  {{ art.pdf_example() }}
+</div></section>
+
+<section class="sec alt"><div class="wrap">
+  <h2>Getting answers and layout right</h2>
+  <div class="cols">
+    <div class="fcol"><h3>Answer keys</h3><p>Answers next to a question, “Answer Key” lists, and official key tables at the end are matched by question number. A key that clearly belongs to another paper is refused.</p></div>
+    <div class="fcol"><h3>Diagrams and pictures</h3><p>Figures are cut out of the page and shown with the question. Questions whose options are pictures keep their A to D labels.</p></div>
+    <div class="fcol"><h3>Tables, code and lists</h3><p>Tables, program code (indentation kept) and numbered statements are rebuilt so they stay readable.</p></div>
+    <div class="fcol"><h3>Picture mode</h3><p>One button cuts every question out as a picture, with options as printed. Best for maths and symbol-heavy papers.</p></div>
+    <div class="fcol"><h3>Optional AI help</h3><p>If the server has an AI key, hard PDFs can be re-read, and missing answers can be suggested. Suggestions are marked so you can check them.</p></div>
+    <div class="fcol"><h3>A check screen first</h3><p>Edit text, change types, tick answers, add or remove options, delete non-questions. Nothing starts until you are happy.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Taking the test</h2>
+  <div class="cols">
+    <div class="fcol"><h3>Your settings</h3><p>Number of questions, time limit, shuffled or original order, and negative marking (none, 1/3 or 1/4).</p></div>
+    <div class="fcol"><h3>Question palette</h3><p>Jump to any question, see which are answered, clear an answer, and submit when ready.</p></div>
+    <div class="fcol"><h3>Timer</h3><p>When time runs out your answers are submitted automatically.</p></div>
+    <div class="fcol"><h3>Full review</h3><p>Score, percentage, and every question with the correct option marked and your answer shown.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="wrap split">
+  <div>
+    <h2>Revision that remembers</h2>
+    <p class="intro">Log in and every finished test is saved. Wrong or skipped questions go on your practice list.</p>
+    <ul class="checks"><li>Practice rounds of up to 20 questions, by paper or mixed</li><li>Spaced return at 1, 3, 7 and 14 days</li><li>Saved tests with score history, and delete any time</li></ul>
+  </div>
+  {{ art.spaced() }}
+</div></section>
+
+<section class="sec"><div class="wrap split flip">
+  <div>
+    <h2>Know your weak topics</h2>
+    <p class="intro">Questions are matched to a subject and topic from a built-in list that covers maths, science, computer science, engineering, aptitude, general studies and UGC NET subjects. A paper from an exam outside the list is grouped by its own frequent words.</p>
+    <ul class="checks"><li>Accuracy per topic, weakest first</li><li>One-tap practice for a single topic</li><li>Fix a wrong topic on the check screen</li></ul>
+  </div>
+  {{ art.topics() }}
+</div></section>
+
+<section class="sec alt"><div class="wrap faq">
+  <h2>Questions</h2>
+  <details><summary>Which exams does it work for?</summary><p>Any exam whose papers come as PDFs with multiple-choice, multiple-select or numerical questions. There are guides for <a href="/blog/gate-mock-test-from-pdf">GATE</a>, <a href="/blog/jee-mock-test-from-pdf">JEE</a>, <a href="/blog/neet-mock-test-from-pdf">NEET</a>, <a href="/blog/ugc-net-mock-test-from-pdf">UGC NET</a>, <a href="/blog/ssc-cgl-mock-test-from-pdf">SSC</a>, <a href="/blog/upsc-prelims-mock-test-from-pdf">UPSC</a> and <a href="/blog/rrb-mock-test-from-pdf">RRB</a>.</p></details>
+  <details><summary>What PDFs work best?</summary><p>PDFs with selectable text, numbered questions (Q.1, Question 1 or 1)) and options labelled (A) (B) (C) (D). Other layouts can use picture mode. See <a href="/blog/prepare-your-pdf">Preparing your PDF</a>.</p></details>
+  <details><summary>What if a question is read wrongly?</summary><p>You always get a check screen before the test. Edit any question, option or answer there. Incomplete questions are flagged.</p></details>
+  <details><summary>Are my results saved?</summary><p>Yes for logged-in users. They power the practice list and topic statistics. Guest results are not saved. See the <a href="/privacy">Privacy Policy</a> for what we store.</p></details>
+  <details><summary>How big can an upload be?</summary><p>Up to {{ limits.files }} PDFs and {{ limits.mb }} MB per upload. Guests: {{ limits.guest }} pages in total. Logged-in users: {{ limits.user }} pages.</p></details>
+</div></section>
+
+<section class="band"><div class="wrap"><h2>Make your first mock test</h2><p>Continue as a guest from the log in page with {{ limits.guest }} pages, or create a free account for {{ limits.user }}.</p>
+  <div class="cta"><a class="btn" href="/signup">Create a free account</a><a class="btn ghost" href="/blog">Read the blog</a></div></div></section>
+{% endblock %}
