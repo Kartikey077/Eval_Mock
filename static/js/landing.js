@@ -5,7 +5,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const hero = document.querySelector(".hero"), art = document.querySelector(".tilt");
   if (hero && !reduce.matches) {
-    const eyes = [...document.querySelectorAll(".scene .eye")];
+    const eyes = [...document.querySelectorAll(".scene .eye, .crowd .eye")];
     let px = 0, py = 0, queued = false;
     const apply = () => {
       queued = false;

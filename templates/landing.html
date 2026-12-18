@@ -6,22 +6,23 @@
 </script>
 {% endblock %}
 {% block content %}
-{# SCREEN 1: hero with the zebra crossing #}
-<section class="hero screen">
-  {{ art.scene() }}
+{# SCREEN 1: full-screen street picture with the yellow crowd, text on top #}
+<section class="hero hero-photo screen">
+  {{ art.crowd() }}
+  <div class="shade"></div>
   <div class="wrap">
-    <div>
+    <div class="copy">
       <h1>Turn any exam PDF into a timed mock test</h1>
       <p class="lead">A free mock test generator for GATE, JEE, NEET, UGC NET, SSC, UPSC, RRB and more. Upload a question paper, check the questions, and take a real timed test with scoring. What you get wrong comes back for practice.</p>
       <div class="cta"><a class="btn" href="/signup">Create a free account</a><a class="btn ghost" href="/blog">Read the exam guides</a></div>
       <p class="fine">Free to start. You can also continue as a guest from the log in page: guests can upload {{ limits.guest }} pages, accounts {{ limits.user }}.</p>
     </div>
-    <div class="tilt">{{ art.hero() }}</div>
   </div>
+  <a class="scrollhint" href="#how" aria-label="Scroll down to how it works"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
 </section>
 
 {# SCREEN 2: how it works and a live question #}
-<section class="how screen"><div class="wrap split">
+<section class="how screen" id="how"><div class="wrap split">
   <div>
     <h2>From PDF to test in four steps</h2>
     <p class="intro">Nothing to retype. You only check what was found, then start.</p>
@@ -57,5 +58,7 @@
   </ul>
   <div class="cta"><a class="btn" href="/signup">Create a free account</a><a class="btn ghost" href="/login">Log in</a></div>
 </div></section>
+{# the zebra crossing: just above the footer #}
+<section class="crossing" aria-hidden="true">{{ art.scene() }}</section>
 <script src="/static/js/landing.js" defer></script>
 {% endblock %}

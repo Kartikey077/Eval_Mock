@@ -86,7 +86,7 @@ body{background:var(--card)}
 .doclist a{display:block;border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--ink);text-decoration:none;background:var(--card)}
 .doclist a b{display:block;color:var(--accent);margin-bottom:4px}.doclist a span{color:var(--mute);font-size:.95rem}
 @media (hover:hover){.doclist a:hover{border-color:var(--accent)}}
-footer.site{border-top:1px solid var(--line);background:var(--tint2);padding:40px 0 32px;font-size:.95rem}
+footer.site{border-top:1px solid var(--line);background:var(--card);padding:40px 0 32px;font-size:.95rem}
 footer.site .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
 footer.site b{display:block;margin-bottom:8px}footer.site a{display:block;color:var(--ink);padding:4px 0}
 footer.site .copy{grid-column:1/-1;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
@@ -119,8 +119,6 @@ footer.site .copy{grid-column:1/-1;color:var(--mute);border-top:1px solid var(--
 /* ---------- landing: three screens, each with its own look ---------- */
 .screen{min-height:calc(100svh - 64px);display:flex;align-items:center}
 .screen>.wrap{width:100%}
-.hero.screen{align-items:flex-start}
-.hero .wrap{padding-block:clamp(28px,4vw,48px) clamp(130px,17vw,210px)}
 .scene{position:absolute;inset-inline:0;bottom:0;width:100%;height:clamp(130px,19vw,230px);pointer-events:none}
 .scene .walker{animation:cross var(--dur,34s) linear infinite;animation-delay:var(--delay,0s)}
 @keyframes cross{from{translate:-170px 0}to{translate:1370px 0}}
@@ -173,3 +171,86 @@ footer.site .copy{grid-column:1/-1;color:var(--mute);border-top:1px solid var(--
 
 /* base.css gives <main> a narrow app width; the public pages are full width */
 main#main{max-width:none;margin:0;padding:0}
+
+/* ================= header: centred wordmark that shrinks to MTM on scroll ================= */
+.brand{display:inline-flex;align-items:baseline;white-space:nowrap;text-transform:uppercase;font-weight:800;letter-spacing:.04em;transition:font-size .55s cubic-bezier(.65,0,.35,1),letter-spacing .55s cubic-bezier(.65,0,.35,1)}
+.brand .x{display:inline-grid;grid-template-columns:1fr;transition:grid-template-columns .55s cubic-bezier(.65,0,.35,1),opacity .3s ease .2s}
+.brand .x>span{min-width:0;overflow:hidden;white-space:pre;padding-block:.12em;margin-block:-.12em}
+.nav{transition:box-shadow .3s ease,background-color .3s ease}
+.nav .wrap{transition:min-height .3s ease}
+.nav.scrolled{box-shadow:0 1px 14px rgb(0 0 0 / .1);background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav.scrolled .wrap{min-height:52px}
+.nav.scrolled .brand{font-size:1.125rem;letter-spacing:.1em}
+.nav.scrolled .brand .x{grid-template-columns:0fr;opacity:0;transition:grid-template-columns .55s cubic-bezier(.65,0,.35,1),opacity .22s ease}
+@media (prefers-reduced-motion:reduce){.nav,.nav *{transition:none!important}}
+
+/* desktop: page links at the start, wordmark in the true centre, account links at the end */
+@media (min-width:821px){
+  .nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px}
+  .brand{grid-area:1/2;justify-self:center}
+  .links{grid-area:1/1;justify-self:start}
+  .acct{grid-area:1/3;justify-self:end;margin-inline-start:0}
+}
+/* phone: same as before, but the menu button is just the icon */
+.menu-btn{min-width:44px;justify-content:center;padding:0 10px}
+
+/* ================= hero: full-screen street picture, text on top ================= */
+.hero-photo{background:#14232f;color:#fff;isolation:isolate;border-bottom:0}
+.hero.hero-photo.screen{align-items:center}
+.hero-photo .crowd{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.hero-photo .shade{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgb(10 20 30 / .86) 0%,rgb(10 20 30 / .62) 38%,rgb(10 20 30 / .08) 72%)}
+.hero-photo .wrap{display:block;padding-block:clamp(40px,6vw,80px)}
+.hero-photo .copy{max-width:36rem}
+.hero-photo h1{color:#fff}
+.hero-photo .fine{color:#d3dfe9}
+.hero-photo .btn{background:#FFD21F;border-color:#FFD21F;color:#15181d}
+.hero-photo .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+@media (hover:hover){
+  .hero-photo .btn:hover{background:#ffe063;border-color:#ffe063;color:#15181d}
+  .hero-photo .btn.ghost:hover{background:rgb(255 255 255 / .14);color:#fff}
+}
+.crowd .p{animation:bob .9s ease-in-out infinite alternate}
+.crowd>g:nth-of-type(3n+1) .p{animation-delay:-.2s}
+.crowd>g:nth-of-type(3n+2) .p{animation-delay:-.5s}
+.crowd>g:nth-of-type(3n) .p{animation-delay:-.75s}
+@media (prefers-reduced-motion:reduce){.crowd .p{animation:none}}
+
+/* ================= zebra crossing, just above the footer ================= */
+.crossing{position:relative;height:clamp(130px,19vw,230px);overflow:hidden;background:var(--tint)}
+
+/* ================= phone: real breathing room between the screens ================= */
+@media (max-width:820px){
+  .how.screen,.deep.screen{padding-block:56px}
+  .how .split{gap:40px}
+  .stepsbig{gap:20px}
+  .deep .charts{gap:36px;margin-bottom:32px}
+  .deep .intro,.how .intro{margin-bottom:28px}
+  .chips{margin-bottom:28px}
+  .hero.hero-photo.screen{align-items:flex-start}
+  .hero-photo .wrap{padding-block:36px max(230px,40svh)}
+  .hero-photo .shade{background:linear-gradient(180deg,rgb(10 20 30 / .92) 0%,rgb(10 20 30 / .82) 52%,rgb(10 20 30 / .4) 70%,rgb(10 20 30 / .05) 90%)}
+}
+
+.hero-photo .copy h1,.hero-photo .copy p{text-shadow:0 1px 14px rgb(0 0 0 / .45)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* scroll-down hint: a small chevron that drifts a few pixels */
+.scrollhint{position:absolute;inset-inline-start:50%;bottom:20px;translate:-50% 0;z-index:2;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;color:#fff;background:rgb(10 20 30 / .5);border:1px solid rgb(255 255 255 / .35);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.scrollhint svg{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,100%{translate:0 -3px;opacity:.7}50%{translate:0 4px;opacity:1}}
+@media (hover:hover){.scrollhint:hover{background:rgb(10 20 30 / .75)}}
+@media (prefers-reduced-motion:reduce){.scrollhint svg{animation:none}}
+
+/* ================= 404 page: picture behind, big 404 on top (header and footer come from base.html) ================= */
+.nf{position:relative;isolation:isolate;color:#fff;background:#4f879b url(/static/img/404.jpg) center/cover no-repeat}
+.nf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgb(8 28 42 / .4) 0%,rgb(8 28 42 / .1) 45%,rgb(8 28 42 / .68) 100%)}
+.nf-in{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-block:clamp(24px,5vw,56px)}
+.nf-code{margin:0;text-align:center;color:#fff;font-size:clamp(5rem,17vw,12rem);line-height:.9;font-weight:800;letter-spacing:-.04em;text-shadow:0 4px 32px rgb(0 0 0 / .4)}
+.nf-body{max-width:34rem;margin-inline:auto;text-align:center;text-shadow:0 1px 14px rgb(0 0 0 / .5)}
+.nf-body h2{margin:0 0 8px;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.2;color:#fff}
+.nf-body p{margin:0;line-height:1.55;color:#eaf2f7}

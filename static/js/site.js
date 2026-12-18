@@ -1,5 +1,17 @@
 /* site.js - the side menu of the public pages on small screens */
 (function () {
+  const nav = document.querySelector(".nav");
+  if (nav) {
+    let queued = false;
+    const check = () => {
+      queued = false;
+      const y = window.scrollY, on = nav.classList.contains("scrolled");
+      if (!on && y > 24) nav.classList.add("scrolled");
+      else if (on && y < 4) nav.classList.remove("scrolled");
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+    check();
+  }
   const b = document.getElementById("menuBtn"), m = document.getElementById("menu"), s = document.getElementById("scrim");
   if (!b || !m || !s) return;
   const small = matchMedia("(max-width: 820px)");
