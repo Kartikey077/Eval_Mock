@@ -176,3 +176,43 @@
 <g transform="translate(548,318)"><circle r="58" fill="#FFD21F"/><circle class="eye" cx="-17" cy="-24" r="5" fill="#15181d"/><circle class="eye" cx="17" cy="-24" r="5" fill="#15181d"/><path d="M-15 -8q15 14 30 0" stroke="#15181d" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-58 -10a58 58 0 0 1 116 0q-58-18-116 0z" fill="#1b5e8c" opacity="0"/></g>
 </svg>
 {% endmacro %}
+
+{% macro person(v) %}
+<g class="p" stroke="#15181d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="#FFD21F">
+ <path d="M-8 -36v34M8 -36v34" fill="none" stroke-width="8"/><path d="M-8 -36v34M8 -36v34" fill="none" stroke="#FFD21F" stroke-width="3.4"/>
+ <path d="M-12 -2h-6M12 -2h6" fill="none" stroke-width="5"/>
+ <path d="M-16 -64q-14 16-9 32M16 -64q14 16 9 32" fill="none"/>
+ <rect x="-16" y="-74" width="32" height="42" rx="13"/>
+ {% if v == 3 %}
+ <ellipse cy="-98" rx="20" ry="22"/><path d="M-14 -116l-4-16 11 9M14 -116l4-16-11 9"/>
+ <circle cy="-100" r="9" fill="#fff"/><circle class="eye" cy="-100" r="4" fill="#15181d" stroke="none"/><path d="M-9 -88q9 8 18 0z" fill="#15181d"/>
+ {% else %}
+ <circle cy="-92" r="17"/>
+ {% if v == 0 %}<path d="M-17 -94q0-19 17-19t17 19q-17-9-34 0z" fill="#15181d"/>{% endif %}
+ {% if v == 1 %}<path d="M-17 -94a17 17 0 0 1 34 0z" fill="#1b5e8c"/><path d="M2 -97h22" stroke-width="5"/>{% endif %}
+ {% if v == 2 %}<path d="M-15 -104q15-12 30 0q-15-4-30 0z" fill="#15181d"/><circle cx="-6" cy="-92" r="6.5" fill="none" stroke-width="2"/><circle cx="7" cy="-92" r="6.5" fill="none" stroke-width="2"/>{% endif %}
+ <circle class="eye" cx="-6" cy="-92" r="2.6" fill="#15181d" stroke="none"/><circle class="eye" cx="7" cy="-92" r="2.6" fill="#15181d" stroke="none"/>
+ <path d="M-5 -83q5 5 10 0" fill="none" stroke-width="2.2"/>
+ {% endif %}
+</g>
+{% endmacro %}
+
+{# ---------- the hero picture: a dusk street, a zebra crossing and a crowd of yellow doodle people. Colours are fixed on purpose: the hero is always dark. ---------- #}
+{% macro crowd() %}
+<svg class="crowd" viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d7288"/><stop offset=".55" stop-color="#c9a98a"/><stop offset="1" stop-color="#e6bf86"/></linearGradient></defs>
+<rect width="1200" height="700" fill="url(#dusk)"/>
+{% for x, w, y in [(0,150,230),(150,110,300),(270,130,200),(620,120,260),(740,150,170),(890,110,250),(1000,200,190)] %}
+<rect x="{{ x }}" y="{{ y }}" width="{{ w }}" height="{{ 450 - y }}" fill="#4a5663" opacity=".85"/>
+{% for wy in range(y + 18, 430, 34) %}{% for wx in range(x + 14, x + w - 14, 26) %}<rect x="{{ wx }}" y="{{ wy }}" width="8" height="12" fill="#f3d9a0" opacity="{{ '.7' if (wx + wy) % 3 == 0 else '.18' }}"/>{% endfor %}{% endfor %}
+{% endfor %}
+<g fill="#2f4a3a"><circle cx="380" cy="290" r="70"/><circle cx="450" cy="320" r="56"/><circle cx="330" cy="330" r="50"/></g><rect x="396" y="330" width="14" height="110" fill="#3b2f2a"/>
+<rect y="430" width="1200" height="270" fill="#39424d"/>
+<rect y="424" width="1200" height="10" fill="#c9d3dc" opacity=".8"/>
+{% for i in range(7) %}{% set x = 120 + i * 150 %}<polygon points="{{ x }},470 {{ x + 90 }},470 {{ x + 120 + i * 6 }},700 {{ x - 40 + i * 6 }},700" fill="#fff" opacity=".9"/>{% endfor %}
+<polygon points="560,440 1200,440 1200,700 380,700" fill="#FFD21F" opacity=".82"/>
+{% for x, y, s, v in [(560,650,1.05,0),(640,620,0.9,2),(710,660,1.15,1),(780,600,0.85,3),(850,655,1.1,0),(930,625,0.95,2),(1000,665,1.2,1),(1070,610,0.9,0),(1130,660,1.1,3),(600,585,0.7,1),(900,585,0.72,0)] | sort(attribute=1) %}
+<g transform="translate({{ x }},{{ y }}) scale({{ s }})" style="--d:{{ (loop.index * 0.13) | round(2) }}s">{{ person(v) }}</g>
+{% endfor %}
+</svg>
+{% endmacro %}

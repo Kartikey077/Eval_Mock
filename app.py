@@ -17,7 +17,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_file
+from flask import Flask, jsonify, render_template, request, send_file
 from werkzeug.exceptions import HTTPException
 
 BASE = Path(__file__).resolve().parent
@@ -94,6 +94,8 @@ def on_error(e):
             return jsonify(error=f"The upload is too large. The limit is {MAX_UPLOAD_MB} MB in total."), 413
         if request.path.startswith("/api/"):  # the page always gets JSON it can show
             return jsonify(error=e.description or e.name), e.code
+        if e.code == 404 and not request.path.startswith("/static/"):  # a real page for people (templates/404.html)
+            return render_template("404.html"), 404
         return e
     log.exception("Unhandled error on %s", request.path)
     return jsonify(error="Something went wrong on the server. Please try again."), 500
